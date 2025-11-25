@@ -1,0 +1,20 @@
+<header class="app-header">
+  <div class="logo">
+    <h1>Finance Manager</h1>
+  </div>
+
+  <nav class="nav-links">
+    <a class="nav-item" routerLink='/login' *ngIf='!isLoggedIn'>Login</a>
+<div class="profile-dropdown" (click)="toggleDropdown()" tabindex="0" *ngIf='isLoggedIn'>
+    <span class="profile-name">{{user?.username}} &#9662;</span>
+
+    <div class="dropdown-menu" [class.show]="dropdownOpen">
+      <p><strong>Username:</strong> {{user?.username}}</p>
+      <p><strong>Mobile:</strong>{{user?.phone}}</p>
+      <p><strong>Status:</strong> Active</p>
+      <hr />
+      <button class="btn btn-accent" (click)="logout()">Logout</button>
+    </div>
+  </div>
+  </nav>
+</header>

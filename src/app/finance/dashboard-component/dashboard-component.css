@@ -1,0 +1,149 @@
+   .dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+  .dashboard-container h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+  
+  .dashboard-container h3 {
+    margin: 2rem 0 1rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-primary-dark);
+  }
+  
+  .status-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .status-card {
+    background: var(--color-surface);
+    padding: 1.2rem;
+    border-radius: var(--radius);
+    text-align: center;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  
+  .status-card .value {
+    font-size: 1.7rem;
+    font-weight: bold;
+    color: var(--color-primary);
+  }
+  
+  .status-card .label {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+  }
+  
+  .quick-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+  }
+  
+  .quick-actions button {
+    border-radius: var(--radius);
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    margin-bottom: 2rem;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  
+  th, td {
+    padding: 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    font-size: 0.95rem;
+  }
+  
+  th {
+    background: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+  }
+  
+  tr:hover td {
+    background: #f1f1f7;
+  }
+  
+  /* Last row fix */
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+  
+  .status-badge {
+    padding: 0.35rem 0.7rem;
+    border-radius: var(--radius);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+  }
+  
+  .status-new,
+  .status-pending {
+    background: #fff3cd;
+    color: #c39200;
+  }
+  
+  .status-approved {
+    background: #d4edda;
+    color: #1e7e34;
+  }
+  
+  .status-rejected {
+    background: #f8d7da;
+    color: #a94442;
+  }
+  
+  .status-active {
+    background: #cce5ff;
+    color: #004085;
+  }
+  
+  .empty {
+    padding: 1rem;
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+  }
+  
+  @media (max-width: 900px) {
+    .status-cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  
+    th, td {
+      font-size: 0.85rem;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .status-cards {
+      grid-template-columns: 1fr;
+    }
+  
+    .quick-actions {
+      flex-direction: column;
+    }
+  
+    table {
+      font-size: 0.8rem;
+    }
+  }
+  

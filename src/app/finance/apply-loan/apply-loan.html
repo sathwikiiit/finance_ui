@@ -1,0 +1,209 @@
+<div class="loan-wrapper">
+    <div class="loan-card">
+      <h2>Loan Application</h2>
+  
+      <form [formGroup]="loanForm" (ngSubmit)="onSubmit()">
+  
+        <!-- ================== APPLICANT ================== -->
+        <section class="form-section">
+          <h3>Applicant Information</h3>
+  
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" formControlName="applicantName" placeholder="Enter full name" />
+          </div>
+  
+          <div class="form-row">
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" formControlName="applicantAge" placeholder="Age" />
+            </div>
+            <div class="form-group">
+              <label>Mobile Number</label>
+              <input type="tel" formControlName="mobileNumber" placeholder="10-digit mobile" />
+            </div>
+          </div>
+  
+          <div class="form-group">
+            <label>Loan Amount</label>
+            <input type="number" formControlName="loanAmount" placeholder="Loan amount" />
+          </div>
+        </section>
+        <!-- ================== APPLICANT ADDRESS ================== -->
+        <section class="form-section">
+          <h3>Applicant Address</h3>
+  
+          <div class="form-group">
+            <label>H.No</label>
+            <input type="text" formControlName="hno" placeholder="H:No: " />
+          </div>
+  
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" formControlName="city" placeholder="City/Town/Village" />
+            </div>
+            <div class="form-group">
+              <label>Mandal</label>
+              <input type="text" formControlName="mandal" placeholder="Mandal" />
+            </div>
+          </div>
+  
+          <div class="form-group">
+            <label>District</label>
+            <input type="text" formControlName="district" placeholder="District" />
+          </div>
+
+          <div class="form-group">
+            <label>Pin Code</label>
+            <input type="number" formControlName="pincode" placeholder="Pin code:" />
+          </div>
+        </section>
+  
+        <!-- ================== BUSINESS ================== -->
+        <section class="form-section">
+          <h3>Business Information</h3>
+  
+          <div class="form-group">
+            <label>Business Type</label>
+            <select formControlName="applicantBusinessType">
+              <option value="" disabled>Select type</option>
+              <option>Retail</option>
+              <option>Service</option>
+              <option>Manufacturing</option>
+              <option>Other</option>
+              <option>Self-employed</option>
+              <option>No Business</option>
+            </select>
+          </div>
+  
+          <div *ngIf="f('applicantBusinessType').value !== 'No Business'">
+            <div class="form-row">
+              <div class="form-group" *ngIf="['Retail','Service','Manufacturing','Other'].includes(f('applicantBusinessType').value)">
+                <label>Business Name</label>
+                <input type="text" formControlName="applicantBusinessName" placeholder="Business Name" />
+              </div>
+  
+              <div class="form-group">
+                <label>Experience (Years)</label>
+                <input type="number" formControlName="applicantBusinessExperience" placeholder="Years" />
+              </div>
+            </div>
+  
+            <div class="form-group">
+              <label>Description</label>
+              <textarea formControlName="applicantBusinessDescription" placeholder="Business description"></textarea>
+            </div>
+          </div>
+        </section>
+  
+        <!-- ================== MORTGAGE ================== -->
+        <section class="form-section">
+          <h3>Mortgage Information</h3>
+  
+          <div class="form-group">
+            <label>Mortgage Type</label>
+            <select formControlName="mortgageType">
+              <option value="" disabled>Select mortgage</option>
+              <option>Vehicle</option>
+              <option>Property</option>
+              <option>Other</option>
+              <option>No Mortgage</option>
+            </select>
+          </div>
+  
+          <!-- VEHICLE -->
+          <div *ngIf="f('mortgageType').value === 'Vehicle'">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Make</label>
+                <input type="text" formControlName="vehicleMake" placeholder="Brand" />
+              </div>
+  
+              <div class="form-group">
+                <label>Model</label>
+                <input type="text" formControlName="vehicleModel" placeholder="Model" />
+              </div>
+            </div>
+  
+            <div class="form-row">
+              <div class="form-group">
+                <label>Year</label>
+                <input type="number" formControlName="vehicleYear" placeholder="Year" />
+              </div>
+  
+              <div class="form-group">
+                <label>Registration Number</label>
+                <input type="text" formControlName="vehicleRegNumber" placeholder="Registration Number" />
+              </div>
+            </div>
+  
+            <div class="form-group">
+              <label>Description</label>
+              <textarea formControlName="vehicleDescription" placeholder="Additional notes"></textarea>
+            </div>
+          </div>
+  
+          <!-- PROPERTY -->
+          <div *ngIf="f('mortgageType').value === 'Property'">
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" formControlName="propertyAddress" placeholder="Property address" />
+            </div>
+  
+            <div class="form-row">
+              <div class="form-group">
+                <label>Property Type</label>
+                <select formControlName="propertyType">
+                  <option value="" disabled>Select type</option>
+                  <option>Residential</option>
+                  <option>Commercial</option>
+                </select>
+              </div>
+  
+              <div class="form-group">
+                <label>Market Value</label>
+                <input type="number" formControlName="propertyValue" placeholder="Estimated value" />
+              </div>
+            </div>
+  
+            <div class="form-group">
+              <label>Document Number</label>
+              <input type="text" formControlName="propertyDocNumber" placeholder="Document / Deed number" />
+            </div>
+  
+            <div class="form-group">
+              <label>Description</label>
+              <textarea formControlName="propertyDescription" placeholder="Additional details"></textarea>
+            </div>
+          </div>
+  
+          <!-- OTHER -->
+          <div *ngIf="f('mortgageType').value === 'Other'">
+            <div class="form-group">
+              <label>Description</label>
+              <textarea formControlName="otherDescription" placeholder="Description"></textarea>
+            </div>
+  
+            <div class="form-group">
+              <label>Estimated Value</label>
+              <input type="number" formControlName="otherValue" placeholder="Estimated value" />
+            </div>
+          </div>
+        </section>
+  
+        <!-- ================== CIBIL ================== -->
+        <section class="form-section">
+          <h3>CIBIL Information</h3>
+          <div class="form-group">
+            <label>CIBIL Score</label>
+            <input type="number" formControlName="cibilScore" placeholder="300 - 900" />
+          </div>
+        </section>
+  
+        <button type="submit" [disabled]="loanForm.invalid">Submit Application</button>
+  
+      </form>
+    </div>
+  </div>
+  

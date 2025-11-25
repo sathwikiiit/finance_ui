@@ -1,1 +1,130 @@
-/* You can add global styles to this file, and also import other style files */
+/* =====================================
+   THEME COLORS — DARK HEADER + LIGHT UI
+   ===================================== */
+   :root {
+    --color-primary: #3f51b5;
+    --color-primary-dark: #2c3993;
+  
+    --color-accent: #ff4081;
+  
+    --color-header-bg: #1f1f1f;
+    --color-header-border: #333;
+  
+    --color-bg: #ffffff;
+    --color-surface: #f7f7f8;
+  
+    --color-text: #1a1a1a;
+    --color-text-light: #666;
+    --color-border: #e0e0e0;
+  
+    --radius: 6px;
+  }
+  
+  /* =====================================
+     GLOBAL RESET
+     ===================================== */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+  
+  app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* full viewport height */
+  }
+  
+  app-footer {
+    flex: 1; /* takes remaining space */
+    display: flex;
+    justify-content: center; /* optional for centering forms */
+    align-items: flex-start;
+    padding: 2rem;
+  }
+  
+  
+  body {
+    margin: 0;
+    font-family: "Inter", "Roboto", sans-serif;
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+  
+  /* Links */
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  /* =====================================
+     BUTTONS
+     ===================================== */
+  button,
+  .btn {
+    padding: 0.6rem 1.3rem;
+    border-radius: var(--radius);
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+  
+  /* Primary */
+  .btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-primary-dark);
+  }
+  
+  /* Accent */
+  .btn-accent {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  .btn-accent:hover {
+    background: #d81b60;
+  }
+  
+  /* Disabled */
+  button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  /* =====================================
+     INPUTS
+     ===================================== */
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.6rem;
+    font-size: 1rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+    transition: border 0.2s ease;
+  }
+  
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--color-primary);
+    outline: none;
+  }
+  
+  label {
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--color-text-light);
+  }
+  
