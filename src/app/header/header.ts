@@ -1,45 +1,53 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, effect, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../services/auth-service';
 import { ApiUser } from '../types';
 
 @Component({
   selector: 'app-header',
-  standalone:true,
-  imports: [RouterLink,CommonModule],
+  imports: [RouterLink, CommonModule],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
-export class Header implements OnInit {
-  dropdownOpen = false;
-  isLoggedIn=false;
-  authService: AuthService;
-  user:ApiUser | undefined;
-  constructor(authService:AuthService){
-    this.authService=authService;
-  }
-  toggleDropdown() {
-    this.dropdownOpen = !this.dropdownOpen;
-  }
-  logout(){
-    this.authService.logout()
-  }
-  ngOnInit(): void {
-    this.authService.currentToken.subscribe(
-      (token)=>{
-        this.isLoggedIn=this.authService.isLoggedIn();
-        this.getUser()
+export class Header {
+  dropdownOpen = signal(false);
+  isLoggedIn = signal(false);
+  user = signal<ApiUser | undefined>(undefined);
+
+  authService = inject(AuthService);
+
+  constructor(private router:Router) {
+
+    effect(() => {
+      const token = this.authService.currentToken();  // must be a signal in AuthService
+
+      // Update login state
+      this.isLoggedIn.set(this.authService.isLoggedIn());
+
+      // Fetch user if logged in
+      if (this.isLoggedIn()) {
+        this.loadUser();
+      } else {
+        this.user.set(undefined);
       }
-    )
-  }
-  getUser(){
-    this.authService.profile().subscribe(
-      {
-        next:(val)=>this.user=val,
-        error:(e)=>this.user=undefined
-      }
-    )
+    });
   }
 
+  toggleDropdown() {
+    this.dropdownOpen.update(v => !v);
+  }
+
+  logout() {
+    this.authService.logout();
+    this.router.navigate(['/login'])
+  }
+
+  // --- Load user profile ---
+  loadUser() {
+    this.authService.profile().subscribe({
+      next: (val) => this.user.set(val),
+      error: () => this.user.set(undefined)
+    });
+  }
 }

@@ -1,61 +1,73 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../services/auth-service';
 
 @Component({
-    selector: 'app-authorization',
-    standalone:true,
-    imports: [CommonModule, FormsModule, RouterModule],
-    templateUrl: './authorization.component.html',
-    styleUrl: './authorization.component.css'
+  selector: 'app-authorization',
+  imports: [CommonModule, FormsModule, RouterModule],
+  templateUrl: './authorization.component.html',
+  styleUrl: './authorization.component.css'
 })
 export class AuthorizationComponent {
-  isLogin = true; // Flag to toggle between login and register forms
-  username = '';
-  password = '';
-  phone = '';
-  errorMessage: string | null = null; // To display error messages
 
+  // --- UI STATE USING SIGNALS ---
+  isLogin = signal(true);
+  username = signal('');
+  password = signal('');
+  phone = signal('');
+  errorMessage = signal<string | null>(null);
+
+  // --- SERVICES ---
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  constructor() {
-  }
+  constructor() {}
 
+  // --- FORM TOGGLER ---
   toggleForm(): void {
-    this.isLogin = !this.isLogin;
-    this.errorMessage = null;
+    this.isLogin.update(v => !v);
+    this.errorMessage.set(null);
   }
 
+  // --- LOGIN METHOD ---
   login(): void {
-    this.authService.login({ username: this.username, password: this.password,phone:this.phone }).subscribe({
-      next: (token) => {
+    this.authService.login({
+      username: this.username(),
+      password: this.password(),
+      phone: this.phone()
+    }).subscribe({
+      next: () => {
         const role = this.authService.getRole();
-        this.router.navigate(['/user']); 
+        if(role?.endsWith("ADMIN")){
+          this.router.navigate(['/admin']);
+        } else {
+          this.router.navigate(['/user']);
+        }
       },
-      error: (error) => {
-        this.errorMessage = 'Invalid credentials'; 
+      error: () => {
+        this.errorMessage.set('Invalid credentials');
       }
     });
   }
 
+  // --- REGISTRATION METHOD ---
   register(): void {
     const userData = {
-      username: this.username,
-      password: this.password,
-      phone: this.phone
+      username: this.username(),
+      password: this.password(),
+      phone: this.phone()
     };
+
     this.authService.register(userData).subscribe({
-      next: (response) => {
-        this.isLogin = true; // Switch to login form after successful registration
-        this.errorMessage = null; // Clear any previous errors
+      next: () => {
+        this.isLogin.set(true);        // Switch back to login
+        this.errorMessage.set(null);   // Clear errors
       },
       error: (error) => {
         console.error('Registration failed:', error);
-        let message = 'Registration failed. Please try again.';
-        this.errorMessage = message;
+        this.errorMessage.set('Registration failed. Please try again.');
       }
     });
   }

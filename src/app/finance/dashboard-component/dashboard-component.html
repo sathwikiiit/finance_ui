@@ -1,105 +1,86 @@
 <h2>User Dashboard</h2>
+
 <div class="status-cards">
-  <div class="card">Total Applications: {{ totalApplications }}</div>
-  <div class="card">Approved: {{ approvedCount }}</div>
-  <div class="card">Pending: {{ pendingCount }}</div>
-  <div class="card">Rejected: {{ rejectedCount }}</div>
+  <div class="card">Total Applications: {{ totalApplications() }}</div>
+  <div class="card">Pending: {{ pendingCount() }}</div>
+  <div class="card">Rejected: {{ rejectedCount() }}</div>
 </div>
 
 <hr>
+
 <div class="quick-actions">
   <button routerLink="/user/apply">Apply New Loan</button>
-  <button>Modify Loan</button>
-  <button>View Loan Status</button>
-  <button>View Pending EMIs</button>
 </div>
 
 <hr>
 
 <h3>My Loan Applications</h3>
-
 <table border="1" cellpadding="8" cellspacing="0">
   <thead>
-  <tr>
-    <th>ID</th>
-    <th>Amount</th>
-    <th>Business</th>
-    <th>CIBIL</th>
-    <th>Status</th>
-    <th>Remarks</th>
-    <th>Action</th>
-  </tr>
+    <tr>
+      <th>ID</th>
+      <th>ApplicantId</th>
+      <th>Amount</th>
+      <th>Business</th>
+      <th>CIBIL</th>
+      <th>Status</th>
+      <th>Remarks</th>
+      <th>Action</th>
+    </tr>
   </thead>
 
   <tbody>
-  <tr *ngFor="let app of loanApplications">
-    <td>{{ app.applicantId }}</td>
-    <td>{{ app.loanAmount }}</td>
-    <td>{{ app.applicantBusiness }}</td>
-    <td>{{ app.cibilScore }}</td>
-    <td>{{ app.status }}</td>
-    <td>{{ app.remarks }}</td>
-    <td>
-      <button *ngIf="app.status === 'NEW' || app.status === 'PENDING_VERIFICATION'">
-        Modify
-      </button>
-    </td>
-  </tr>
+    <tr *ngFor="let app of loanApplications()">
+      <td>{{ app.id}}</td>
+      <td>{{ app.applicantId }}</td>
+      <td>{{ app.loanAmount }}</td>
+      <td>{{ app.applicantBusiness }}</td>
+      <td>{{ app.cibilScore }}</td>
+      <td>{{ app.status }}</td>
+      <td>{{ app.remarks }}</td>
+
+      <td>
+        <button *ngIf="app.status === 'PENDING' || app.status === 'REJECTED'" (click)="view(app.id)">
+          View
+        </button>
+      </td>
+    </tr>
   </tbody>
+  <div *ngIf="loanApplications().length === 0">
+    No Loan Applications
+  </div>
 </table>
 
 <hr>
 
 <h3>Active Loans (Approved)</h3>
 
-<div *ngIf="activeLoans.length === 0">No approved loans.</div>
+<div *ngIf="activeLoans().length === 0">
+  No active/approved loans.
+</div>
 
-<table *ngIf="activeLoans.length > 0" border="1" cellpadding="8">
+<table *ngIf="activeLoans().length > 0" border="1" cellpadding="8">
   <thead>
-  <tr>
-    <th>ID</th>
-    <th>Loan Amount</th>
-    <th>EMI Scheme</th>
-  </tr>
+    <tr>
+      <th>Applicant ID</th>
+      <th>Loan Id</th>
+      <th>Loan Amount</th>
+      <th>EMI Scheme</th>
+      <th>Actions</th>
+    </tr>
   </thead>
 
   <tbody>
-  <tr *ngFor="let loan of activeLoans">
-    <td>{{ loan.applicantId }}</td>
-    <td>{{ loan.loanAmount }}</td>
-    <td>{{ loan.emi_mapper_id }}</td>
-  </tr>
-  </tbody>
-</table>
-
-<hr>
-
-<h3>Pending EMIs</h3>
-
-<div *ngIf="pendingEmis.length === 0">No pending EMIs.</div>
-
-<table *ngIf="pendingEmis.length > 0" border="1" cellpadding="8">
-  <thead>
-  <tr>
-    <th>Loan ID</th>
-    <th>Installment</th>
-    <th>Amount</th>
-    <th>Due Date</th>
-    <th>Status</th>
-    <th>Pay</th>
-  </tr>
-  </thead>
-
-  <tbody>
-  <tr *ngFor="let emi of pendingEmis">
-    <td>{{ emi.loanApprovedId }}</td>
-    <td>{{ emi.installmentSerial }}</td>
-    <td>{{ emi.amount }}</td>
-    <td>{{ emi.dueDate }}</td>
-    <td>{{ emi.paymentStatus }}</td>
-    <td>
-      <button >Pay</button>
-    </td>
-  </tr>
+    <tr *ngFor="let loan of activeLoans()">
+      <td>{{ loan.applicantId }}</td>
+      <td>{{loan.id}}</td>
+      <td>{{ loan.loanAmount }}</td>
+      <td>{{ loan.emiMapperId }}</td>
+      <td>
+        <button (click)="viewEmi(loan.id)">
+          Emis
+        </button>
+      </td>
+    </tr>
   </tbody>
 </table>

@@ -1,0 +1,86 @@
+  /* EMI Table */
+  .emi-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--color-border, #ddd);
+    border-radius: var(--radius, 8px);
+    overflow: hidden;
+    margin-bottom: 2rem;
+  }
+  
+  .emi-table th, .emi-table td {
+    padding: 0.9rem;
+    text-align: left;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--color-border, #eee);
+  }
+  
+  .emi-table th {
+    background: var(--color-primary, #2c3e50);
+    color: #fff;
+    font-weight: 600;
+  }
+  
+  .emi-table tr:hover td {
+    background: #f1f1f7;
+  }
+  
+  .emi-table td button {
+    padding: 5px 10px;
+    border: none;
+    background-color: var(--color-primary, #2c3e50);
+    color: white;
+    border-radius: var(--radius, 6px);
+    cursor: pointer;
+  }
+  
+  .emi-table td button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+  
+  /* Status colors in table */
+  .paid {
+    color: green;
+    font-weight: bold;
+  }
+  
+  .pending {
+    color: orange;
+    font-weight: bold;
+  }
+  
+  /* Empty state */
+  .empty {
+    padding: 1rem;
+    font-size: 0.95rem;
+    color: var(--color-text-light, #888);
+  }
+  
+  /* Responsive */
+  @media (max-width: 900px) {
+    .loan-card p strong {
+      width: 140px;
+    }
+  
+    .emi-table th, .emi-table td {
+      font-size: 0.85rem;
+    }
+  }
+  
+  @media (max-width: 600px) {
+    .loan-card p {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .loan-card p strong {
+      margin-bottom: 0.2rem;
+      width: 100%;
+    }
+  
+    .emi-table th, .emi-table td {
+      font-size: 0.8rem;
+    }
+  }
+  

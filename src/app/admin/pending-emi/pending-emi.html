@@ -1,0 +1,37 @@
+<div class="emi-list-container">
+    <h2>Pending EMIs</h2>
+    
+    <table *ngIf="Emis().length > 0" class="emi-table">
+      <thead>
+        <tr>
+          <th>applicationId</th>
+          <th>applicantId</th>
+          <th>Serial</th>
+          <th>Amount</th>
+          <th>Due Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emi of Emis(); let i = index">
+          <td>{{emi.applicationId}}</td>
+          <td>{{emi.applicantId}}</td>
+          <td>{{ emi.installmentSerial }}</td>
+          <td>{{ emi.emi | currency }}</td>
+          <td>{{ emi.dueDate | date:'mediumDate' }}</td>
+          <td [ngClass]="emi.paymentStatus.toLowerCase()">{{ emi.paymentStatus }}</td>
+          <td >
+            <button *ngIf="emi.paymentStatus === 'PENDING' || emi.paymentStatus === 'UNPAID'" (click)="markAsPaid(emi)">
+                Mark as Paid {{emi.emi}}
+            </button> 
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <div *ngIf="Emis().length === 0">
+      <p>No pending EMIs.</p>
+    </div>
+  </div>
+  

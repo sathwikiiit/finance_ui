@@ -1,0 +1,131 @@
+<h2>Admin Dashboard</h2>
+
+<!-- Status Cards -->
+<div class="status-cards">
+  <div class="card">Total Applications: {{ totalApplications() }}</div>
+  <div class="card">Pending: {{ pendingCount() }}</div>
+  <div class="card">Rejected: {{ rejectedCount() }}</div>
+  <div class="card">ActiveLoans: {{ activeLoansCount() }}</div>
+</div>
+<hr>
+<div class="quick-actions">
+    <button routerLink="/admin/emi">View EMIs</button>
+</div>
+  
+
+<hr>
+
+<h3>Loan Applications</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>ApplicantId</th>
+      <th>Amount</th>
+      <th>CIBIL</th>
+      <th>Status</th>
+      <th>Start Date</th>
+      <th>Action</th>
+      <th>View</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <ng-container *ngFor="let app of loanApplications(); let i = index">
+
+      <!-- Main Row -->
+      <tr>
+        <td>{{ app.id }}</td>
+        <td>{{ app.applicantId }}</td>
+        <td>{{ app.loanAmount }}</td>
+        <td>{{ app.cibilScore }}</td>
+        <td>{{ app.status }}</td>
+
+        <!-- Calendar -->
+        <td>
+          <input type="date" [(ngModel)]="selectedDates[i]" class="date-input" [min]="minDate" [max]="maxDate" />
+        </td>
+
+        <!-- Approve Button -->
+        <td>
+          <button
+            *ngIf="app.status === 'PENDING' || app.status === 'REJECTED'"
+            (click)="approve(app, selectedDates[i])">
+            Approve
+          </button>
+        </td>
+
+        <!-- Toggle Details -->
+        <td>
+          <button (click)="toggleDetails(i)">
+            {{ expandedIndex === i ? 'Hide' : 'View' }}
+          </button>
+        </td>
+      </tr>
+
+      <!-- Expanded Details Row -->
+      <tr *ngIf="expandedIndex === i">
+        <td colspan="8">
+          <div class="details-box">
+            <h4>Applicant Details</h4>
+
+            <p><strong>Name:</strong> {{ app.applicantName }}</p>
+            <p><strong>Address:</strong> {{ app.applicantAddress }}</p>
+            <p><strong>Age:</strong> {{ app.applicantAge }}</p>
+            <p><strong>Mobile:</strong> {{ app.mobileNumber }}</p>
+
+            <h4>Loan Details</h4>
+
+            <p><strong>Business:</strong> {{ app.applicantBusiness }}</p>
+            <p><strong>Mortgage:</strong> {{ app.mortgageDetails }}</p>
+            <p><strong>Loan Amount:</strong> {{ app.loanAmount }}</p>
+            <p><strong>CIBIL Score:</strong> {{ app.cibilScore }}</p>
+            <p><strong>EMI Mapper ID:</strong> {{ app.emiMapperId || 'N/A' }}</p>
+
+            <p><strong>Status:</strong> {{ app.status }}</p>
+
+            <p *ngIf="app.remarks">
+              <strong>Remarks:</strong> {{ app.remarks }}
+            </p>
+          </div>
+        </td>
+      </tr>
+
+    </ng-container>
+  </tbody>
+</table>
+
+<!-- When no applications -->
+<div *ngIf="loanApplications().length === 0" class="empty">
+  No Loan Applications
+</div>
+
+<hr>
+
+<h3>Active Loans (Approved)</h3>
+
+<div *ngIf="activeLoans().length === 0">
+  No active/approved loans.
+</div>
+
+<table *ngIf="activeLoans().length > 0" border="1" cellpadding="8">
+  <thead>
+    <tr>
+      <th>Applicant ID</th>
+      <th>Loan Id</th>
+      <th>Loan Amount</th>
+      <th>EMI Scheme</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let loan of activeLoans()">
+      <td>{{ loan.applicantId }}</td>
+      <td>{{loan.id}}</td>
+      <td>{{ loan.loanAmount }}</td>
+      <td>{{ loan.emiMapperId }}</td>
+    </tr>
+  </tbody>
+</table>
+

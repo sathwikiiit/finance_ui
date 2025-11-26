@@ -1,5 +1,5 @@
 <div class="auth-container">
-  <h2>{{ isLogin ? 'Login' : 'Register' }}</h2>
+  <h2>{{ isLogin() ? 'Login' : 'Register' }}</h2>
 
   <div class="form-group">
     <label for="username">Username:</label>
@@ -15,12 +15,12 @@
     <input type="text" id="phone" name="phone" [(ngModel)]="phone">
   </div>
 
-  <button [disabled]="isLogin && (!username || !password || !phone) || (!isLogin && (!username || !password || !phone))"
-          (click)="isLogin ? login() : register()">
-    {{ isLogin ? 'Login' : 'Register' }}
+  <button [disabled]="isLogin() && (!username || !password || !phone) || (!isLogin() && (!username || !password || !phone))"
+          (click)="isLogin() ? login() : register()">
+    {{ isLogin() ? 'Login' : 'Register' }}
   </button>
 
-  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage() }}</div>
 
   <p *ngIf="isLogin">
     Don't have an account? <a (click)="toggleForm()">Register</a>
@@ -29,3 +29,4 @@
     Already have an account? <a (click)="toggleForm()">Login</a>
   </p>
 </div>
+

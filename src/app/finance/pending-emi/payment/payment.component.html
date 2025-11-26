@@ -1,0 +1,102 @@
+<div class="payment-container">
+
+<!-- ================== EMI DETAILS ================== -->
+<div class="emi-details" *ngIf="emi">
+  <h2>EMI Details</h2>
+  <div class="emi-row">
+    <p><strong>Installment Serial:</strong> {{ emi.installmentSerial }}</p>
+    <p><strong>Loan Approved ID:</strong> {{ emi.applicationId }}</p>
+    <p><strong>Amount:</strong> {{ emi.emi | currency }}</p>
+    <p><strong>Due Date:</strong> {{ emi.dueDate | date:'mediumDate' }}</p>
+    <p><strong>Payment Status:</strong> 
+      <span [ngClass]="{
+        'status-pending': emi.paymentStatus==='Pending',
+        'status-paid': emi.paymentStatus==='Paid',
+        'status-overdue': emi.paymentStatus==='Overdue'
+      }">{{ emi.paymentStatus }}</span>
+    </p>
+  </div>
+</div>
+
+  <!-- Payment Method Selection -->
+  <div class="payment-method-selection">
+    <h2 class="section-title">Choose Payment Method</h2>
+    <div class="method-buttons">
+      <button type="button" class="method-btn" [class.active]="paymentMethod === 'CARD'" (click)="selectMethod('CARD')">Card</button>
+      <button type="button" class="method-btn" [class.active]="paymentMethod === 'UPI'" (click)="selectMethod('UPI')">UPI</button>
+      <button type="button" class="method-btn" [class.active]="paymentMethod === 'MOBILE'" (click)="selectMethod('MOBILE')">Wallet</button>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- CARD PAYMENT -->
+  <div *ngIf="paymentMethod === 'CARD'" class="payment-form card-payment">
+    <h3 class="form-title">Card Payment</h3>
+    <form [formGroup]="cardForm" (ngSubmit)="submitPayment()">
+      <div class="form-group">
+        <label for="cardNumber">Card Number</label>
+        <input id="cardNumber" formControlName="cardNumber" placeholder="Enter Card Number" />
+        <div class="validation-error" *ngIf="cardForm.get('cardNumber')?.invalid && cardForm.get('cardNumber')?.touched">
+          Invalid card number
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cvv">CVV</label>
+        <input id="cvv" formControlName="cvv" placeholder="Enter CVV" />
+        <div class="validation-error" *ngIf="cardForm.get('cvv')?.invalid && cardForm.get('cvv')?.touched">
+          Invalid CVV
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="expiry">Expiry</label>
+        <input id="expiry" formControlName="expiry" placeholder="MM/YY" />
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="cardForm.invalid || loading">Pay with Card</button>
+    </form>
+  </div>
+
+  <!-- UPI PAYMENT -->
+  <div *ngIf="paymentMethod === 'UPI'" class="payment-form upi-payment">
+    <h3 class="form-title">UPI Payment</h3>
+    <form [formGroup]="upiForm" (ngSubmit)="submitPayment()">
+      <div class="form-group">
+        <label for="upiId">UPI ID</label>
+        <input id="upiId" formControlName="upiId" placeholder="Enter UPI Id" />
+        <div class="validation-error" *ngIf="upiForm.get('upiId')?.invalid && upiForm.get('upiId')?.touched">
+          Invalid UPI ID
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="upiForm.invalid || loading">Pay with UPI</button>
+    </form>
+  </div>
+
+  <!-- WALLET PAYMENT -->
+  <div *ngIf="paymentMethod === 'MOBILE'" class="payment-form wallet-payment">
+    <h3 class="form-title">Wallet Payment</h3>
+    <form [formGroup]="walletForm" (ngSubmit)="submitPayment()">
+      <div class="form-group">
+        <label for="mobileNumber">Mobile Number</label>
+        <input id="mobileNumber" formControlName="mobileNumber" placeholder="Enter Mobile Number" />
+        <div class="validation-error" *ngIf="walletForm.get('mobileNumber')?.invalid && walletForm.get('mobileNumber')?.touched">
+          Invalid mobile number
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="otp">OTP</label>
+        <input id="otp" formControlName="otp" placeholder="Enter OTP (4-6 digits)" />
+        <div class="validation-error" *ngIf="walletForm.get('otp')?.invalid && walletForm.get('otp')?.touched">
+          Invalid OTP
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="walletForm.invalid || loading">Pay with Wallet</button>
+    </form>
+  </div>
+
+</div>

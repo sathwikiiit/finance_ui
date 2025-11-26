@@ -8,13 +8,14 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-loan',
   imports:[FormsModule,ReactiveFormsModule,CommonModule],
-  standalone:true,
   templateUrl: './apply-loan.html',
   styleUrls: ['./apply-loan.css']
 })
 export class ApplyLoan implements OnInit {
 
   loanForm!: FormGroup;
+  emiMapperId: number | null = null;
+  selectedEmi: { interestRate: number; installments: number; type: string } | null = null;
 
   constructor(private fb: FormBuilder,private userService:UserService,private router:Router) {}
 
@@ -62,7 +63,7 @@ export class ApplyLoan implements OnInit {
       otherValue: [''],
 
       // CIBIL
-      cibilScore: ['', [Validators.required, Validators.min(300), Validators.max(900)]]
+      cibilScore: ['', [Validators.required, Validators.min(300), Validators.max(900)]],
     });
 
     // Dynamic validators
@@ -165,7 +166,6 @@ export class ApplyLoan implements OnInit {
     return `H.No: ${v.hno}, City/Town/Village: ${v.city}, Mandal: ${v.mandal}, District: ${v.district}, Pincode:${v.pincode}`
   }
 
-  // ========== Submit ==========
   onSubmit() {
     if (this.loanForm.invalid) {
       this.loanForm.markAllAsTouched();
@@ -182,7 +182,8 @@ export class ApplyLoan implements OnInit {
       applicantAddress:this.buildAddressString(v),
       applicantBusiness: this.buildBusinessString(v),
       mortgageDetails: this.buildMortgageString(v),
-      cibilScore: v.cibilScore
+      cibilScore: v.cibilScore,
+      emiMapperId:1
     };
 
     console.log("FINAL PAYLOAD", payload);

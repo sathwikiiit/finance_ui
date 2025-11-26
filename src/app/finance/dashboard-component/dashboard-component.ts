@@ -1,60 +1,55 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { EmiInstallment, LoanApplication, LoanApproved } from '../../types';
 import { UserService } from '../../services/user-service';
 import { CommonModule } from '@angular/common';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard-component',
+  imports: [CommonModule,RouterLink],
   templateUrl: './dashboard-component.html',
-  styleUrls: ['./dashboard-component.css'],
-  imports: [CommonModule]
+  styleUrls: ['./dashboard-component.css']
 })
-export class DashboardComponent implements OnInit {
-  applicantId = ''; // Load from AuthService if needed
+export class DashboardComponent {
+  userService:UserService = inject(UserService);
+  constructor(private router:Router) {
 
-  loanApplications: LoanApplication[] = [];
-  pendingEmis: EmiInstallment[] = [];
-  activeLoans: LoanApproved[] = [];
-
-  totalApplications = 0;
-  approvedCount = 0;
-  pendingCount = 0;
-  rejectedCount = 0;
-
-  constructor(private userService: UserService) {}
-
-  ngOnInit(): void {
-    // Load all data once when component initializes
-    this.loadAllData();
   }
 
-  loadAllData() {
-    this.loadLoanApplications();
-    this.loadActiveLoans();
-    this.loadPendingEMIs();
-  }
+  loanApplications = toSignal(
+    this.userService.getPendingLoans(),
+    { initialValue: [] as LoanApplication[] }
+  );
+  activeLoans=toSignal(
+    this.userService.getPendingApprovedLoan(),
+    {initialValue:[] as LoanApproved[]}
+  )
 
-  loadLoanApplications() {
-    this.userService.getPendingLoans().subscribe({
-      next: (val) => {
-        this.loanApplications = [...val];
-        this.totalApplications = val.length;
-        this.approvedCount = val.filter(v => v.status === 'APPROVED').length;
-        this.pendingCount = val.filter(v => v.status === 'PENDING' || v.status === 'NEW' || v.status === 'PENDING_VERIFICATION').length;
-        this.rejectedCount = val.filter(v => v.status === 'REJECTED').length;
-      },
-      error: () => {
-        this.loanApplications = [];
-        this.totalApplications = this.approvedCount = this.pendingCount = this.rejectedCount = 0;
-      }
-    });
-  }
 
-  loadActiveLoans() {
-    // Implement this later
-  }
+  totalApplications = computed(() =>
+    this.loanApplications().length
+  );
 
-  loadPendingEMIs() {
-    // Implement this later
+  pendingCount = computed(() =>
+    this.loanApplications().filter(
+      v =>
+        v.status === 'PENDING' ||
+        v.status === 'REJECTED'
+    ).length
+  );
+
+  rejectedCount = computed(() =>
+    this.loanApplications().filter(v => v.status === 'REJECTED').length
+  );
+  view(id:number|undefined){
+    if(id!=undefined){
+      this.router.navigate(["/user/loan",id])
+    }
+  }
+  viewEmi(id:number|undefined){
+    if(id!=undefined){
+      this.router.navigate(["/user/emi",id])
+    }
   }
 }

@@ -1,0 +1,72 @@
+.loan-detail {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 25px;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    font-family: Arial, sans-serif;
+  }
+  
+  .loan-detail h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 24px;
+  }
+  
+  .loan-detail p {
+    margin: 10px 0;
+    line-height: 1.5;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .loan-detail p strong {
+    color: #555;
+    width: 180px; /* fixed width for labels */
+  }
+  
+  /* Status styling */
+  .loan-detail p strong + span,
+  .loan-detail p span {
+    font-weight: 500;
+    color: #222;
+  }
+  
+  .loan-detail p:nth-child(n+10) { /* example if Status is 10th p */
+    display: flex;
+    align-items: center;
+  }
+  
+  .loan-detail p strong:contains("Status") + span,
+  .loan-detail p strong:contains("Status") {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+  }
+  
+  /* Optional: color codes for status text */
+  .loan-detail p strong + span.pending {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+  
+  .loan-detail p strong + span.approved {
+    background-color: #d4edda;
+    color: #155724;
+  }
+  
+  .loan-detail p strong + span.rejected {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+  
+  /* Remarks styling */
+  .loan-detail p strong + span {
+    max-width: 60%;
+    word-wrap: break-word;
+  }
+  

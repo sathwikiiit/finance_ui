@@ -13,23 +13,25 @@ export interface LoanApplication {
     applicantBusiness: string;
     mortgageDetails: string;
     loanAmount: number;
-    emi_mapper_id?: number | null;
+    emiMapperId?: number | null;
     status?: string;
     remarks?: string;
 }
 export interface EmiInstallment {
     installmentId: number;
-    loanApprovedId: number;
+    applicantId: string;
+    applicationId:number;
     installmentSerial: number;
-    amount: number;
+    emi:number;
     dueDate: string;
     paymentStatus: string;
 }
 export interface LoanApproved {
     applicantId: string;
+    id:number,
     mortgageDetails: string;
     loanAmount: number;
-    emi_mapper_id: number | null;
+    emiMapperId: number | null;
     startDate:Date
 }
 export interface applicant{
@@ -40,4 +42,26 @@ export interface applicant{
     applicantAge: number;
     cibilScore: number;
     applicantBusiness: string;
+}
+export type PaymentMethod = 'UPI' | 'CARD' | 'MOBILE';
+
+export interface PaymentData {
+  paymentMethod: PaymentMethod;
+  upiId: string | null;
+  cardNumber: string | null;
+  mobileNumber: string | null;
+  otp: string | null;
+  cvv: string | null;
+}
+
+export interface EmiPaymentRequest {
+  applicantId: string;
+  installmentSerial: number;
+  paymentData: PaymentData;
+}
+export interface paymentStatus{
+    paymentStatus: string,
+    paymentRef: string,
+    amount: number,
+    remarks: string
 }

@@ -1,0 +1,21 @@
+<div *ngIf="loanApplication()">
+    <h2>Loan Details</h2>
+  
+    <div class="loan-detail">
+      <p><strong>Applicant Name:</strong> {{ loanApplication()?.applicantName }}</p>
+      <p><strong>Age:</strong> {{ loanApplication()?.applicantAge }}</p>
+      <p><strong>Mobile Number:</strong> {{ loanApplication()?.mobileNumber }}</p>
+      <p><strong>CIBIL Score:</strong> {{ loanApplication()?.cibilScore }}</p>
+      <p><strong>Business Details:</strong> {{ loanApplication()?.applicantBusiness }}</p>
+      <p><strong>Mortgage Details:</strong> {{ loanApplication()?.mortgageDetails }}</p>
+      <p><strong>Loan Amount:</strong> {{ loanApplication()?.loanAmount }}</p>
+      <p><strong>EMI Mapper ID:</strong> {{ loanApplication()?.emiMapperId || 'N/A' }}</p>
+      <p><strong>Status:</strong> {{ loanApplication()?.status || 'Pending' }}</p>
+      <p *ngIf="loanApplication()?.remarks"><strong>Remarks:</strong> {{ loanApplication()?.remarks }}</p>
+    </div>
+  </div>
+  
+  <div *ngIf="!loanApplication()">
+    <p>Loading loan details...</p>
+  </div>
+  
