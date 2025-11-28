@@ -43,7 +43,7 @@ export interface applicant{
     cibilScore: number;
     applicantBusiness: string;
 }
-export type PaymentMethod = 'UPI' | 'CARD' | 'MOBILE';
+export type PaymentMethod = 'UPI' | 'CARD' | 'WALLET';
 
 export interface PaymentData {
   paymentMethod: PaymentMethod;

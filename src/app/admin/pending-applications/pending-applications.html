@@ -2,9 +2,7 @@
 
 <!-- Status Cards -->
 <div class="status-cards">
-  <div class="card">Total Applications: {{ totalApplications() }}</div>
   <div class="card">Pending: {{ pendingCount() }}</div>
-  <div class="card">Rejected: {{ rejectedCount() }}</div>
   <div class="card">ActiveLoans: {{ activeLoansCount() }}</div>
 </div>
 <hr>
@@ -38,7 +36,7 @@
       <tr>
         <td>{{ app.id }}</td>
         <td>{{ app.applicantId }}</td>
-        <td>{{ app.loanAmount }}</td>
+        <td>{{ app.loanAmount |currency:'INR':'symbol' }}</td>
         <td>{{ app.cibilScore }}</td>
         <td>{{ app.status }}</td>
 
@@ -50,9 +48,14 @@
         <!-- Approve Button -->
         <td>
           <button
-            *ngIf="app.status === 'PENDING' || app.status === 'REJECTED'"
+            *ngIf="app.status === 'PENDING'"
             (click)="approve(app, selectedDates[i])">
             Approve
+          </button>
+          <button
+            *ngIf="app.status === 'PENDING'"
+            (click)="reject(app.id, 'Rejected for wrong details')">
+            Reject
           </button>
         </td>
 
@@ -79,7 +82,7 @@
 
             <p><strong>Business:</strong> {{ app.applicantBusiness }}</p>
             <p><strong>Mortgage:</strong> {{ app.mortgageDetails }}</p>
-            <p><strong>Loan Amount:</strong> {{ app.loanAmount }}</p>
+            <p><strong>Loan Amount:</strong> {{ app.loanAmount | currency:'INR':'symbol'}}</p>
             <p><strong>CIBIL Score:</strong> {{ app.cibilScore }}</p>
             <p><strong>EMI Mapper ID:</strong> {{ app.emiMapperId || 'N/A' }}</p>
 
@@ -123,7 +126,7 @@
     <tr *ngFor="let loan of activeLoans()">
       <td>{{ loan.applicantId }}</td>
       <td>{{loan.id}}</td>
-      <td>{{ loan.loanAmount }}</td>
+      <td>{{ loan.loanAmount | currency:'INR':'symbol'}}</td>
       <td>{{ loan.emiMapperId }}</td>
     </tr>
   </tbody>

@@ -26,6 +26,10 @@ export class DashboardComponent {
     {initialValue:[] as LoanApproved[]}
   )
 
+  totalActiveLoans = computed(() =>
+    this.activeLoans().length
+  );
+
 
   totalApplications = computed(() =>
     this.loanApplications().length

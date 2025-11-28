@@ -4,6 +4,8 @@
   <div class="card">Total Applications: {{ totalApplications() }}</div>
   <div class="card">Pending: {{ pendingCount() }}</div>
   <div class="card">Rejected: {{ rejectedCount() }}</div>
+  <div class="card">Active Loans: {{ totalActiveLoans() }}</div>
+
 </div>
 
 <hr>
@@ -33,7 +35,7 @@
     <tr *ngFor="let app of loanApplications()">
       <td>{{ app.id}}</td>
       <td>{{ app.applicantId }}</td>
-      <td>{{ app.loanAmount }}</td>
+      <td>{{ app.loanAmount | currency:'INR':'symbol' }}</td>
       <td>{{ app.applicantBusiness }}</td>
       <td>{{ app.cibilScore }}</td>
       <td>{{ app.status }}</td>
@@ -74,7 +76,7 @@
     <tr *ngFor="let loan of activeLoans()">
       <td>{{ loan.applicantId }}</td>
       <td>{{loan.id}}</td>
-      <td>{{ loan.loanAmount }}</td>
+      <td>{{ loan.loanAmount | currency:'INR':'symbol'}}</td>
       <td>{{ loan.emiMapperId }}</td>
       <td>
         <button (click)="viewEmi(loan.id)">

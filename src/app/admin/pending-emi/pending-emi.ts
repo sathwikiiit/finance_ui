@@ -14,11 +14,19 @@ export class AdminPendingEmi {
 
   // mutable signal with any[], so .set() works without type errors
   Emis = signal<EmiInstallment[]>([] as EmiInstallment[]);
+  isPending=false
 
   constructor() {
     this.loadEmis();
   }
-
+  loadPendingEmi(){
+    this.adminService.getPendingEmi().subscribe({
+      next: (res) => {
+        this.Emis.set(res); // works because we used any[]
+      },
+      error: (err) => console.error(err),
+    });
+  }
   loadEmis() {
     this.adminService.getAllEmi().subscribe({
       next: (res) => {
@@ -27,7 +35,15 @@ export class AdminPendingEmi {
       error: (err) => console.error(err),
     });
   }
-
+  togglePending(){
+    this.isPending=!this.isPending
+    if (this.isPending){
+      this.loadPendingEmi()
+    } else{
+      this.loadEmis()
+    }
+  }
+  
   refresh() {
     this.loadEmis();
   }

@@ -6,7 +6,7 @@
   <div class="emi-row">
     <p><strong>Installment Serial:</strong> {{ emi.installmentSerial }}</p>
     <p><strong>Loan Approved ID:</strong> {{ emi.applicationId }}</p>
-    <p><strong>Amount:</strong> {{ emi.emi | currency }}</p>
+    <p><strong>Amount:</strong> {{ emi.emi | currency:'INR':'symbol' }}</p>
     <p><strong>Due Date:</strong> {{ emi.dueDate | date:'mediumDate' }}</p>
     <p><strong>Payment Status:</strong> 
       <span [ngClass]="{

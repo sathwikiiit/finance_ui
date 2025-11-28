@@ -16,7 +16,7 @@
         <tr *ngFor="let emi of Emis(); let i = index">
           <td>{{ i + 1 }}</td>
           <td>{{ emi.installmentSerial }}</td>
-          <td>{{ emi.emi | currency }}</td>
+          <td>{{ emi.emi | currency:'INR':'symbol' }}</td>
           <td>{{ emi.dueDate | date:'mediumDate' }}</td>
           <td [ngClass]="emi.paymentStatus.toLowerCase()">{{ emi.paymentStatus }}</td>
           <td >

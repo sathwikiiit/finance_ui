@@ -1,5 +1,6 @@
 <div class="emi-list-container">
-    <h2>Pending EMIs</h2>
+    <h2>Installments</h2>
+    <button (click)="togglePending()">{{isPending?"Show All":"Show Pending"}}</button>
     
     <table *ngIf="Emis().length > 0" class="emi-table">
       <thead>
@@ -18,7 +19,7 @@
           <td>{{emi.applicationId}}</td>
           <td>{{emi.applicantId}}</td>
           <td>{{ emi.installmentSerial }}</td>
-          <td>{{ emi.emi | currency }}</td>
+          <td>{{ emi.emi | currency:'INR':'symbol' }}</td>
           <td>{{ emi.dueDate | date:'mediumDate' }}</td>
           <td [ngClass]="emi.paymentStatus.toLowerCase()">{{ emi.paymentStatus }}</td>
           <td >

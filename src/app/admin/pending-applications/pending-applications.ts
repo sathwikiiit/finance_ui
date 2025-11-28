@@ -71,7 +71,7 @@ export class PendingApplications {
     });
   }
 
-  reject(id: number, remarks: string) {
+  reject(id: number|undefined, remarks: string) {
     if (!id || !remarks) return;
 
     this.adminService.reject(id, remarks).subscribe({

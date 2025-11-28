@@ -7,19 +7,22 @@ import { PaymentComponent } from './finance/pending-emi/payment/payment.componen
 import { PendingApplications } from './admin/pending-applications/pending-applications';
 import { AdminPendingEmi } from './admin/pending-emi/pending-emi';
 import { PendingEmi } from './finance/pending-emi/pending-emi';
+import { authGuard } from './auth-guard';
+import { adminGuard } from './admin-guard';
+
 
 export const routes: Routes = [
     {path:'',redirectTo:'login',pathMatch:'full'},
     {path:'login',component:AuthorizationComponent},
     {path:'user',children:[
-        {path:'',component:DashboardComponent},
-        {path:'apply',component:ApplyLoan},
-        {path:'loan/:id',component:LoanStatus},
-        {path:'emi/:id',component:PendingEmi},
-        {path:'payment',component:PaymentComponent}
+        {path:'',component:DashboardComponent,canActivate:[authGuard]},
+        {path:'apply',component:ApplyLoan,canActivate:[authGuard]},
+        {path:'loan/:id',component:LoanStatus,canActivate:[authGuard]},
+        {path:'emi/:id',component:PendingEmi,canActivate:[authGuard]},
+        {path:'payment',component:PaymentComponent,canActivate:[authGuard]}
     ],pathMatch:'prefix'},
     {path:'admin',children:[
-        {path:'',component:PendingApplications},
-        {path:'emi',component:AdminPendingEmi}
+        {path:'',component:PendingApplications,canActivate:[adminGuard]},
+        {path:'emi',component:AdminPendingEmi,canActivate:[adminGuard]}
     ]}
 ];

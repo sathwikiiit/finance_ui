@@ -8,7 +8,7 @@
       <p><strong>CIBIL Score:</strong> {{ loanApplication()?.cibilScore }}</p>
       <p><strong>Business Details:</strong> {{ loanApplication()?.applicantBusiness }}</p>
       <p><strong>Mortgage Details:</strong> {{ loanApplication()?.mortgageDetails }}</p>
-      <p><strong>Loan Amount:</strong> {{ loanApplication()?.loanAmount }}</p>
+      <p><strong>Loan Amount:</strong> {{ loanApplication()?.loanAmount | currency:'INR':'symbol'}}</p>
       <p><strong>EMI Mapper ID:</strong> {{ loanApplication()?.emiMapperId || 'N/A' }}</p>
       <p><strong>Status:</strong> {{ loanApplication()?.status || 'Pending' }}</p>
       <p *ngIf="loanApplication()?.remarks"><strong>Remarks:</strong> {{ loanApplication()?.remarks }}</p>
