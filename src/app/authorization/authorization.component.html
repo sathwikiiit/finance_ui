@@ -22,10 +22,10 @@
 
   <div *ngIf="errorMessage" class="error-message">{{ errorMessage() }}</div>
 
-  <p *ngIf="isLogin">
+  <p *ngIf="isLogin()">
     Don't have an account? <a (click)="toggleForm()">Register</a>
   </p>
-  <p *ngIf="!isLogin">
+  <p *ngIf="!isLogin()">
     Already have an account? <a (click)="toggleForm()">Login</a>
   </p>
 </div>

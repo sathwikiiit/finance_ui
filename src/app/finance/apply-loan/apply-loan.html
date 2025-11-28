@@ -1,209 +1,292 @@
 <div class="loan-wrapper">
-    <div class="loan-card">
-      <h2>Loan Application</h2>
-  
-      <form [formGroup]="loanForm" (ngSubmit)="onSubmit()">
-  
-        <!-- ================== APPLICANT ================== -->
-        <section class="form-section">
-          <h3>Applicant Information</h3>
-  
+  <div class="loan-card">
+    <h2>Loan Application</h2>
+
+    <form [formGroup]="loanForm" (ngSubmit)="onSubmit()">
+
+      <!-- ================== APPLICANT ================== -->
+      <section class="form-section">
+        <h3>Applicant Information</h3>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" formControlName="applicantName" placeholder="Enter full name" />
+          <div class="validation-error" *ngIf="f('applicantName').invalid && f('applicantName').touched">
+            Invalid Full Name
+          </div>
+        </div>
+
+        <div class="form-row">
           <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" formControlName="applicantName" placeholder="Enter full name" />
-          </div>
-  
-          <div class="form-row">
-            <div class="form-group">
-              <label>Age</label>
-              <input type="number" formControlName="applicantAge" placeholder="Age" />
+            <label>Age</label>
+            <input type="number" formControlName="applicantAge" placeholder="Age" />
+            <div class="validation-error" *ngIf="f('applicantAge').invalid && f('applicantAge').touched">
+              Invalid Age
             </div>
-            <div class="form-group">
-              <label>Mobile Number</label>
-              <input type="tel" formControlName="mobileNumber" placeholder="10-digit mobile" />
-            </div>
-          </div>
-  
-          <div class="form-group">
-            <label>Loan Amount</label>
-            <input type="number" formControlName="loanAmount" placeholder="Loan amount" />
-          </div>
-        </section>
-        <!-- ================== APPLICANT ADDRESS ================== -->
-        <section class="form-section">
-          <h3>Applicant Address</h3>
-  
-          <div class="form-group">
-            <label>H.No</label>
-            <input type="text" formControlName="hno" placeholder="H:No: " />
-          </div>
-  
-          <div class="form-row">
-            <div class="form-group">
-              <label>City</label>
-              <input type="text" formControlName="city" placeholder="City/Town/Village" />
-            </div>
-            <div class="form-group">
-              <label>Mandal</label>
-              <input type="text" formControlName="mandal" placeholder="Mandal" />
-            </div>
-          </div>
-  
-          <div class="form-group">
-            <label>District</label>
-            <input type="text" formControlName="district" placeholder="District" />
           </div>
 
           <div class="form-group">
-            <label>Pin Code</label>
-            <input type="number" formControlName="pincode" placeholder="Pin code:" />
+            <label>Mobile Number</label>
+            <input type="tel" formControlName="mobileNumber" placeholder="10-digit mobile" />
+            <div class="validation-error" *ngIf="f('mobileNumber').invalid && f('mobileNumber').touched">
+              Invalid Mobile Number
+            </div>
           </div>
-        </section>
-  
-        <!-- ================== BUSINESS ================== -->
-        <section class="form-section">
-          <h3>Business Information</h3>
-  
+        </div>
+
+        <div class="form-group">
+          <label>Loan Amount</label>
+          <input type="number" formControlName="loanAmount" placeholder="Loan amount" />
+          <div class="validation-error" *ngIf="f('loanAmount').invalid && f('loanAmount').touched">
+            Invalid Loan Amount
+          </div>
+        </div>
+      </section>
+
+      <!-- ================== APPLICANT ADDRESS ================== -->
+      <section class="form-section">
+        <h3>Applicant Address</h3>
+
+        <div class="form-group">
+          <label>H.No</label>
+          <input type="text" formControlName="hno" placeholder="H:No: " />
+          <div class="validation-error" *ngIf="f('hno').invalid && f('hno').touched">
+            Invalid H.No
+          </div>
+        </div>
+
+        <div class="form-row">
           <div class="form-group">
-            <label>Business Type</label>
-            <select formControlName="applicantBusinessType">
-              <option value="" disabled>Select type</option>
-              <option>Retail</option>
-              <option>Service</option>
-              <option>Manufacturing</option>
-              <option>Other</option>
-              <option>Self-employed</option>
-              <option>No Business</option>
-            </select>
-          </div>
-  
-          <div *ngIf="f('applicantBusinessType').value !== 'No Business'">
-            <div class="form-row">
-              <div class="form-group" *ngIf="['Retail','Service','Manufacturing','Other'].includes(f('applicantBusinessType').value)">
-                <label>Business Name</label>
-                <input type="text" formControlName="applicantBusinessName" placeholder="Business Name" />
-              </div>
-  
-              <div class="form-group">
-                <label>Experience (Years)</label>
-                <input type="number" formControlName="applicantBusinessExperience" placeholder="Years" />
-              </div>
-            </div>
-  
-            <div class="form-group">
-              <label>Description</label>
-              <textarea formControlName="applicantBusinessDescription" placeholder="Business description"></textarea>
+            <label>City</label>
+            <input type="text" formControlName="city" placeholder="City/Town/Village" />
+            <div class="validation-error" *ngIf="f('city').invalid && f('city').touched">
+              Invalid City
             </div>
           </div>
-        </section>
-  
-        <!-- ================== MORTGAGE ================== -->
-        <section class="form-section">
-          <h3>Mortgage Information</h3>
-  
+
           <div class="form-group">
-            <label>Mortgage Type</label>
-            <select formControlName="mortgageType">
-              <option value="" disabled>Select mortgage</option>
-              <option>Vehicle</option>
-              <option>Property</option>
-              <option>Other</option>
-              <option>No Mortgage</option>
-            </select>
-          </div>
-  
-          <!-- VEHICLE -->
-          <div *ngIf="f('mortgageType').value === 'Vehicle'">
-            <div class="form-row">
-              <div class="form-group">
-                <label>Make</label>
-                <input type="text" formControlName="vehicleMake" placeholder="Brand" />
-              </div>
-  
-              <div class="form-group">
-                <label>Model</label>
-                <input type="text" formControlName="vehicleModel" placeholder="Model" />
-              </div>
-            </div>
-  
-            <div class="form-row">
-              <div class="form-group">
-                <label>Year</label>
-                <input type="number" formControlName="vehicleYear" placeholder="Year" />
-              </div>
-  
-              <div class="form-group">
-                <label>Registration Number</label>
-                <input type="text" formControlName="vehicleRegNumber" placeholder="Registration Number" />
-              </div>
-            </div>
-  
-            <div class="form-group">
-              <label>Description</label>
-              <textarea formControlName="vehicleDescription" placeholder="Additional notes"></textarea>
+            <label>Mandal</label>
+            <input type="text" formControlName="mandal" placeholder="Mandal" />
+            <div class="validation-error" *ngIf="f('mandal').invalid && f('mandal').touched">
+              Invalid Mandal
             </div>
           </div>
-  
-          <!-- PROPERTY -->
-          <div *ngIf="f('mortgageType').value === 'Property'">
-            <div class="form-group">
-              <label>Address</label>
-              <input type="text" formControlName="propertyAddress" placeholder="Property address" />
-            </div>
-  
-            <div class="form-row">
-              <div class="form-group">
-                <label>Property Type</label>
-                <select formControlName="propertyType">
-                  <option value="" disabled>Select type</option>
-                  <option>Residential</option>
-                  <option>Commercial</option>
-                </select>
+        </div>
+
+        <div class="form-group">
+          <label>District</label>
+          <input type="text" formControlName="district" placeholder="District" />
+          <div class="validation-error" *ngIf="f('district').invalid && f('district').touched">
+            Invalid District
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Pin Code</label>
+          <input type="number" formControlName="pincode" placeholder="Pin code:" />
+          <div class="validation-error" *ngIf="f('pincode').invalid && f('pincode').touched">
+            Invalid Pin Code
+          </div>
+        </div>
+      </section>
+
+      <!-- ================== BUSINESS ================== -->
+      <section class="form-section">
+        <h3>Business Information</h3>
+
+        <div class="form-group">
+          <label>Business Type</label>
+          <select formControlName="applicantBusinessType">
+            <option value="" disabled>Select type</option>
+            <option>Retail</option>
+            <option>Service</option>
+            <option>Manufacturing</option>
+            <option>Other</option>
+            <option>Self-employed</option>
+            <option>No Business</option>
+          </select>
+          <div class="validation-error" *ngIf="f('applicantBusinessType').invalid && f('applicantBusinessType').touched">
+            Invalid Business Type
+          </div>
+        </div>
+
+        <div *ngIf="f('applicantBusinessType').value !== 'No Business'">
+          <div class="form-row">
+            <div class="form-group" *ngIf="['Retail','Service','Manufacturing','Other'].includes(f('applicantBusinessType').value)">
+              <label>Business Name</label>
+              <input type="text" formControlName="applicantBusinessName" placeholder="Business Name" />
+              <div class="validation-error" *ngIf="f('applicantBusinessName').invalid && f('applicantBusinessName').touched">
+                Invalid Business Name
               </div>
-  
-              <div class="form-group">
-                <label>Market Value</label>
-                <input type="number" formControlName="propertyValue" placeholder="Estimated value" />
+            </div>
+
+            <div class="form-group">
+              <label>Experience (Years)</label>
+              <input type="number" formControlName="applicantBusinessExperience" placeholder="Years" />
+              <div class="validation-error" *ngIf="f('applicantBusinessExperience').invalid && f('applicantBusinessExperience').touched">
+                Invalid Experience
               </div>
-            </div>
-  
-            <div class="form-group">
-              <label>Document Number</label>
-              <input type="text" formControlName="propertyDocNumber" placeholder="Document / Deed number" />
-            </div>
-  
-            <div class="form-group">
-              <label>Description</label>
-              <textarea formControlName="propertyDescription" placeholder="Additional details"></textarea>
             </div>
           </div>
-  
-          <!-- OTHER -->
-          <div *ngIf="f('mortgageType').value === 'Other'">
-            <div class="form-group">
-              <label>Description</label>
-              <textarea formControlName="otherDescription" placeholder="Description"></textarea>
-            </div>
-  
-            <div class="form-group">
-              <label>Estimated Value</label>
-              <input type="number" formControlName="otherValue" placeholder="Estimated value" />
-            </div>
-          </div>
-        </section>
-  
-        <!-- ================== CIBIL ================== -->
-        <section class="form-section">
-          <h3>CIBIL Information</h3>
+
           <div class="form-group">
-            <label>CIBIL Score</label>
-            <input type="number" formControlName="cibilScore" placeholder="300 - 900" />
+            <label>Description</label>
+            <textarea formControlName="applicantBusinessDescription" placeholder="Business description"></textarea>
+            <div class="validation-error" *ngIf="f('applicantBusinessDescription').invalid && f('applicantBusinessDescription').touched">
+              Invalid Description
+            </div>
           </div>
-        </section>
-  
-        <button type="submit" [disabled]="loanForm.invalid">Submit Application</button>
-  
-      </form>
-    </div>
+        </div>
+      </section>
+
+      <!-- ================== MORTGAGE ================== -->
+      <section class="form-section">
+        <h3>Mortgage Information</h3>
+
+        <div class="form-group">
+          <label>Mortgage Type</label>
+          <select formControlName="mortgageType">
+            <option value="" disabled>Select mortgage</option>
+            <option>Vehicle</option>
+            <option>Property</option>
+            <option>Other</option>
+            <option>No Mortgage</option>
+          </select>
+          <div class="validation-error" *ngIf="f('mortgageType').invalid && f('mortgageType').touched">
+            Invalid Mortgage Type
+          </div>
+        </div>
+
+        <!-- VEHICLE -->
+        <div *ngIf="f('mortgageType').value === 'Vehicle'">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Make</label>
+              <input type="text" formControlName="vehicleMake" placeholder="Brand" />
+              <div class="validation-error" *ngIf="f('vehicleMake').invalid && f('vehicleMake').touched">
+                Invalid Make
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Model</label>
+              <input type="text" formControlName="vehicleModel" placeholder="Model" />
+              <div class="validation-error" *ngIf="f('vehicleModel').invalid && f('vehicleModel').touched">
+                Invalid Model
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Year</label>
+              <input type="number" formControlName="vehicleYear" placeholder="Year" />
+              <div class="validation-error" *ngIf="f('vehicleYear').invalid && f('vehicleYear').touched">
+                Invalid Year
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Registration Number</label>
+              <input type="text" formControlName="vehicleRegNumber" placeholder="Registration Number" />
+              <div class="validation-error" *ngIf="f('vehicleRegNumber').invalid && f('vehicleRegNumber').touched">
+                Invalid Registration Number
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea formControlName="vehicleDescription" placeholder="Additional notes"></textarea>
+            <div class="validation-error" *ngIf="f('vehicleDescription').invalid && f('vehicleDescription').touched">
+              Invalid Description
+            </div>
+          </div>
+        </div>
+
+        <!-- PROPERTY -->
+        <div *ngIf="f('mortgageType').value === 'Property'">
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" formControlName="propertyAddress" placeholder="Property address" />
+            <div class="validation-error" *ngIf="f('propertyAddress').invalid && f('propertyAddress').touched">
+              Invalid Address
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Property Type</label>
+              <select formControlName="propertyType">
+                <option value="" disabled>Select type</option>
+                <option>Residential</option>
+                <option>Commercial</option>
+              </select>
+              <div class="validation-error" *ngIf="f('propertyType').invalid && f('propertyType').touched">
+                Invalid Property Type
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Market Value</label>
+              <input type="number" formControlName="propertyValue" placeholder="Estimated value" />
+              <div class="validation-error" *ngIf="f('propertyValue').invalid && f('propertyValue').touched">
+                Invalid Market Value
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Document Number</label>
+            <input type="text" formControlName="propertyDocNumber" placeholder="Document / Deed number" />
+            <div class="validation-error" *ngIf="f('propertyDocNumber').invalid && f('propertyDocNumber').touched">
+              Invalid Document Number
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea formControlName="propertyDescription" placeholder="Additional details"></textarea>
+            <div class="validation-error" *ngIf="f('propertyDescription').invalid && f('propertyDescription').touched">
+              Invalid Description
+            </div>
+          </div>
+        </div>
+
+        <!-- OTHER -->
+        <div *ngIf="f('mortgageType').value === 'Other'">
+          <div class="form-group">
+            <label>Description</label>
+            <textarea formControlName="otherDescription" placeholder="Description"></textarea>
+            <div class="validation-error" *ngIf="f('otherDescription').invalid && f('otherDescription').touched">
+              Invalid Description
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Estimated Value</label>
+            <input type="number" formControlName="otherValue" placeholder="Estimated value" />
+            <div class="validation-error" *ngIf="f('otherValue').invalid && f('otherValue').touched">
+              Invalid Value
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================== CIBIL ================== -->
+      <section class="form-section">
+        <h3>CIBIL Information</h3>
+        <div class="form-group">
+          <label>CIBIL Score</label>
+          <input type="number" formControlName="cibilScore" placeholder="300 - 900" />
+          <div class="validation-error" *ngIf="f('cibilScore').invalid && f('cibilScore').touched">
+            Invalid CIBIL Score
+          </div>
+        </div>
+      </section>
+
+      <button type="submit" [disabled]="loanForm.invalid">Submit Application</button>
+
+    </form>
   </div>
-  
+</div>

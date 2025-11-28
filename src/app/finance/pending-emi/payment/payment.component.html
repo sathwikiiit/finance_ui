@@ -24,7 +24,7 @@
     <div class="method-buttons">
       <button type="button" class="method-btn" [class.active]="paymentMethod === 'CARD'" (click)="selectMethod('CARD')">Card</button>
       <button type="button" class="method-btn" [class.active]="paymentMethod === 'UPI'" (click)="selectMethod('UPI')">UPI</button>
-      <button type="button" class="method-btn" [class.active]="paymentMethod === 'MOBILE'" (click)="selectMethod('MOBILE')">Wallet</button>
+      <button type="button" class="method-btn" [class.active]="paymentMethod === 'WALLET'" (click)="selectMethod('WALLET')">Wallet</button>
     </div>
   </div>
 
@@ -76,7 +76,7 @@
   </div>
 
   <!-- WALLET PAYMENT -->
-  <div *ngIf="paymentMethod === 'MOBILE'" class="payment-form wallet-payment">
+  <div *ngIf="paymentMethod === 'WALLET'" class="payment-form wallet-payment">
     <h3 class="form-title">Wallet Payment</h3>
     <form [formGroup]="walletForm" (ngSubmit)="submitPayment()">
       <div class="form-group">

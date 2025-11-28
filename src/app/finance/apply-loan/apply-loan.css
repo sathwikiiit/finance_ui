@@ -75,6 +75,12 @@
     color: var(--color-on-primary);
     transition: background 0.2s;
   }
+  .validation-error {
+    color: red;
+    font-size: 14px;
+    margin-top: 3px;
+  }
+  
   
   button:disabled { background: var(--color-border); cursor: not-allowed; }
   button:hover:not(:disabled) { background: var(--color-primary-dark); }

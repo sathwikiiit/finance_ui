@@ -84,10 +84,10 @@ export class PaymentComponent implements OnInit {
           otp: null,
           cvv: null
         };
-      case 'MOBILE':
+      case 'WALLET':
         if (this.walletForm.invalid) return null;
         return {
-          paymentMethod: 'MOBILE',
+          paymentMethod: 'WALLET',
           mobileNumber: this.walletForm.value.mobileNumber,
           otp: this.walletForm.value.otp,
           cardNumber: null,
