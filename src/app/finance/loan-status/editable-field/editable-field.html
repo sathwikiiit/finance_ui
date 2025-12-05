@@ -1,0 +1,10 @@
+<span *ngIf="!editing">{{ value }}</span>
+
+<input *ngIf="editing"
+       [(ngModel)]="editValue"
+       type="text" />
+
+<button *ngIf="!editing" class="edit" (click)="editing = true">Edit</button>
+
+<button *ngIf="editing" class="save" (click)="save()">Save</button>
+<button *ngIf="editing" class="cancel" (click)="cancel()">Cancel</button>

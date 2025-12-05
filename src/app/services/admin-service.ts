@@ -24,13 +24,13 @@ export class AdminService {
   getPendingEmi(){
     return this.http.get<EmiInstallment[]>(`${this.apiUrl}admin/pending-emi`);
   }
-  approve(id:number,applicantId:string,startDate:string):Observable<LoanApproved>{
-    return this.http.post<LoanApproved>(`${this.apiUrl}admin/approve`,null,{params:{id:id,applicantId:applicantId,startDate:startDate}})
+  approve(applicationId:string,startDate:string):Observable<LoanApproved>{
+    return this.http.post<LoanApproved>(`${this.apiUrl}admin/approve`,null,{params:{applicationId:applicationId,startDate:startDate}})
   }
-  reject(id:number,remarks:string):Observable<LoanApplication>{
-    return this.http.post<LoanApplication>(`${this.apiUrl}admin/reject`,null,{params:{id:id,remarks:remarks}})
+  reject(id:string,remarks:string):Observable<LoanApplication>{
+    return this.http.post<LoanApplication>(`${this.apiUrl}admin/reject`,null,{params:{applicationId:id,remarks:remarks}})
   }
-  markAsPaid(applicantId:string,installmentSerial:number):Observable<string>{
-    return this.http.post(`${this.apiUrl}admin/update-payment`,null,{params:{applicantId:applicantId,installmentSerial:installmentSerial,paymentRef:"CASH"},responseType:"text"})
+  markAsPaid(applicationId:string,installmentSerial:number):Observable<string>{
+    return this.http.post(`${this.apiUrl}admin/update-payment`,null,{params:{applicationId:applicationId,installmentSerial:installmentSerial,paymentRef:"CASH"},responseType:"text"})
   }
 }

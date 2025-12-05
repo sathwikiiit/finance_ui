@@ -50,4 +50,11 @@ export class Header {
       error: () => this.user.set(undefined)
     });
   }
+  goHome(){
+    if (this.authService.getRole()=="ADMIN"){
+      this.router.navigate(['/admin'])
+    }else{
+      this.router.navigate(['/user'])
+    }
+  }
 }

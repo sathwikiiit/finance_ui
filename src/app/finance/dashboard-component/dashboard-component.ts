@@ -38,22 +38,24 @@ export class DashboardComponent {
   pendingCount = computed(() =>
     this.loanApplications().filter(
       v =>
-        v.status === 'PENDING' ||
-        v.status === 'REJECTED'
+        v.status === 'PENDING'
     ).length
   );
 
   rejectedCount = computed(() =>
     this.loanApplications().filter(v => v.status === 'REJECTED').length
   );
-  view(id:number|undefined){
+  view(id:string|undefined){
     if(id!=undefined){
       this.router.navigate(["/user/loan",id])
     }
   }
-  viewEmi(id:number|undefined){
+  viewEmi(id:string|undefined){
     if(id!=undefined){
       this.router.navigate(["/user/emi",id])
     }
+  }
+  getEmiScheme(app:LoanApplication|LoanApproved){
+    if (app.emiMapperId){return this.userService.getEmiScheme(app.emiMapperId.toString())} else {return ""}
   }
 }

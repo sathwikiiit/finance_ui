@@ -1,32 +1,107 @@
 <div class="auth-container">
-  <h2>{{ isLogin() ? 'Login' : 'Register' }}</h2>
+  <h2>{{ isLogin ? 'Login' : 'Register' }}</h2>
 
-  <div class="form-group">
-    <label for="username">Username:</label>
-    <input type="text" id="username" name="username" [(ngModel)]="username" required>
-  </div>
-  <div class="form-group">
-    <label for="password">Password:</label>
-    <input type="password" id="password" name="password" [(ngModel)]="password" required>
-  </div>
+  <!-- LOGIN FORM -->
+  <form *ngIf="isLogin" [formGroup]="loginForm">
+    <div class="form-group">
+      <label>Username:</label>
+      <input formControlName="username">
+      <div class="error-message" *ngIf="loginForm.get('username')?.touched && loginForm.get('username')?.invalid">
+        Username is required
+      </div>
+    </div>
 
-  <div class="form-group">
-    <label for="phone">Phone:</label>
-    <input type="text" id="phone" name="phone" [(ngModel)]="phone">
-  </div>
+    <div class="form-group">
+      <label>Password:</label>
+      <input type="password" formControlName="password">
+      <div class="error-message" *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+        <span *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</span>
+        <span *ngIf="loginForm.get('password')?.errors?.['minlength']">Password must be at least 3 characters</span>
+      </div>
+    </div>
 
-  <button [disabled]="isLogin() && (!username || !password || !phone) || (!isLogin() && (!username || !password || !phone))"
-          (click)="isLogin() ? login() : register()">
-    {{ isLogin() ? 'Login' : 'Register' }}
-  </button>
+    <button [disabled]="loginForm.invalid" (click)="login()">Login</button>
+  </form>
 
-  <div *ngIf="errorMessage" class="error-message">{{ errorMessage() }}</div>
+  <!-- REGISTRATION FORM -->
+  <form *ngIf="!isLogin" [formGroup]="registerForm" class="register-grid">
 
-  <p *ngIf="isLogin()">
+    <!-- FIRST NAME -->
+    <div class="form-group">
+      <label>First Name:</label>
+      <input formControlName="firstName">
+      <div class="error-message" *ngIf="registerForm.get('firstName')?.touched && registerForm.get('firstName')?.invalid">
+        Required
+      </div>
+    </div>
+
+    <!-- LAST NAME -->
+    <div class="form-group">
+      <label>Last Name:</label>
+      <input formControlName="lastName">
+      <div class="error-message" *ngIf="registerForm.get('lastName')?.touched && registerForm.get('lastName')?.invalid">
+        Required
+      </div>
+    </div>
+    
+    <!-- USERNAME -->
+    <div class="form-group">
+      <label>Username:</label>
+      <input formControlName="username">
+      <div class="error-message" *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid">
+        Required
+      </div>
+    </div>
+
+    <!-- PASSWORD -->
+    <div class="form-group">
+      <label>Password:</label>
+      <input type="password" formControlName="password">
+      <div class="error-message" *ngIf="registerForm.get('password')?.touched && registerForm.get('password')?.invalid">
+        <span *ngIf="registerForm.get('password')?.errors?.['required']">Required</span>
+        <span *ngIf="registerForm.get('password')?.errors?.['minlength']">Min 6 characters</span>
+      </div>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="form-group">
+      <label>Email:</label>
+      <input formControlName="email">
+      <div class="error-message" *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+        <span *ngIf="registerForm.get('email')?.errors?.['required']">Required</span>
+        <span *ngIf="registerForm.get('email')?.errors?.['email']">Invalid email</span>
+      </div>
+    </div>
+
+    <!-- PHONE -->
+    <div class="form-group">
+      <label>Phone:</label>
+      <input formControlName="phone">
+      <div class="error-message" *ngIf="registerForm.get('phone')?.touched && registerForm.get('phone')?.invalid">
+        <span *ngIf="registerForm.get('phone')?.errors?.['required']">Required</span>
+        <span *ngIf="registerForm.get('phone')?.errors?.['pattern']">Must be 10 digits</span>
+      </div>
+    </div>
+
+    <!-- ADDRESS (full width row) -->
+    <div class="form-group full-width">
+      <label>Address:</label>
+      <textarea formControlName="address"></textarea>
+      <div class="error-message" *ngIf="registerForm.get('address')?.touched && registerForm.get('address')?.invalid">
+        Required
+      </div>
+    </div>
+
+    <button [disabled]="registerForm.invalid" (click)="register()">Register</button>
+  </form>
+
+  <!-- TOGGLE LINKS -->
+  <p *ngIf="isLogin">
     Don't have an account? <a (click)="toggleForm()">Register</a>
   </p>
-  <p *ngIf="!isLogin()">
+  <p *ngIf="!isLogin">
     Already have an account? <a (click)="toggleForm()">Login</a>
   </p>
-</div>
 
+  <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+</div>

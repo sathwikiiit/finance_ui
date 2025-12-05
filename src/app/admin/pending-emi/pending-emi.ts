@@ -49,7 +49,7 @@ export class AdminPendingEmi {
   }
 
   markAsPaid(emi: any) {
-    this.adminService.markAsPaid(emi.applicantId, emi.installmentSerial).subscribe({
+    this.adminService.markAsPaid(emi.applicationId, emi.installmentSerial).subscribe({
       next: (res) => {
         alert('Marked as paid: ' + res);
         this.refresh(); // reloads the table

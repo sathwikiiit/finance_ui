@@ -64,11 +64,14 @@ export class ApplyLoan implements OnInit {
 
       // CIBIL
       cibilScore: ['', [Validators.required, Validators.min(300), Validators.max(900)]],
+      emiMapperId:['',Validators.required]
     });
 
     // Dynamic validators
+    this.loanForm.get('emiMapperId')?.valueChanges.subscribe(v=>{this.selectedEmi = v ? this.userService.emiMapper[v] : null;})
     this.loanForm.get('applicantBusinessType')?.valueChanges.subscribe(v => this.updateBusinessValidators(v));
     this.loanForm.get('mortgageType')?.valueChanges.subscribe(v => this.updateMortgageValidators(v));
+    this.prefill()
   }
 
   // ============ Helper to block colon ":" ============
@@ -134,7 +137,6 @@ export class ApplyLoan implements OnInit {
     [...vehicle, ...property, ...other].forEach(x => this.f(x).updateValueAndValidity());
   }
 
-  // ========== String Builders (Final Requirement) ==========
   buildBusinessString(v: any): string {
     const type = v.applicantBusinessType;
 
@@ -142,7 +144,6 @@ export class ApplyLoan implements OnInit {
     if (type === 'Self-employed')
       return `Self-employed:${v.applicantBusinessExperience}:${v.applicantBusinessDescription}`;
 
-    // Retail / Service / Manufacturing / Other
     return `${type}:${v.applicantBusinessName}:${v.applicantBusinessExperience}:${v.applicantBusinessDescription}`;
   }
 
@@ -169,10 +170,11 @@ export class ApplyLoan implements OnInit {
   onSubmit() {
     if (this.loanForm.invalid) {
       this.loanForm.markAllAsTouched();
+      alert("Fill all the details")
       return;
     }
 
-    const v = this.loanForm.value;
+    const v = this.loanForm.getRawValue();
 
     const payload:LoanApplication = {
       applicantName: v.applicantName,
@@ -183,17 +185,68 @@ export class ApplyLoan implements OnInit {
       applicantBusiness: this.buildBusinessString(v),
       mortgageDetails: this.buildMortgageString(v),
       cibilScore: v.cibilScore,
-      emiMapperId:1
+      emiMapperId:v.emiMapperId
     };
 
     console.log("FINAL PAYLOAD", payload);
     this.userService.applyLoan(payload).subscribe(
       {
         next:(val)=>{
-          alert("Successfully Applied: "+val.id)
+          alert("Successfully Applied: "+val.applicationId)
           this.router.navigate(['/user'])
         }
       }
     )
+  }
+  get emiKeys(): string[] {
+    return Object.keys(this.userService.emiMapper);
+  }
+  prefill(){
+    this.userService.getApplicant().subscribe({
+      next:(val)=>{
+        this.loanForm.get('applicantName')?.setValue(val.applicantName);
+        this.loanForm.get('applicantAge')?.setValue(val.applicantAge)
+        this.loanForm.get('cibilScore')?.setValue(val.cibilScore)
+        this.loanForm.get('applicantName')?.disable()
+        this.loanForm.get('applicantAge')?.disable()
+        this.loanForm.get('cibilScore')?.disable()
+        this.buildBusinessForm(val.applicantBusiness)
+      },
+      error:(e) =>{
+      }
+    })
+  }
+  buildBusinessForm(businessStr: string) {
+    if (businessStr === "No Business") {
+      this.loanForm.patchValue({
+        applicantBusinessType: "No Business",
+        applicantBusinessName: '',
+        applicantBusinessExperience: '',
+        applicantBusinessDescription: ''
+      });
+      return;
+    }
+  
+    const [type, ...rest] = businessStr.split(':');
+  
+    if (type === "Self-employed") {
+      const [experience = '', description = ''] = rest;
+      this.loanForm.patchValue({
+        applicantBusinessType: type,
+        applicantBusinessName: '',
+        applicantBusinessExperience: experience,
+        applicantBusinessDescription: description
+      });
+      return;
+    }
+  
+    // Retail / Service / Manufacturing / Other
+    const [name = '', experience = '', description = ''] = rest;
+    this.loanForm.patchValue({
+      applicantBusinessType: type,
+      applicantBusinessName: name,
+      applicantBusinessExperience: experience,
+      applicantBusinessDescription: description
+    });
   }
 }

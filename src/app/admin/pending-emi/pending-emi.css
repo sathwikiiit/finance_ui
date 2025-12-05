@@ -45,7 +45,7 @@
     font-weight: bold;
   }
   
-  .pending {
+  .pending , .unpaid{
     color: orange;
     font-weight: bold;
   }

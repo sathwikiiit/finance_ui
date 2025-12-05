@@ -18,8 +18,8 @@
 <table>
   <thead>
     <tr>
-      <th>ID</th>
-      <th>ApplicantId</th>
+      <th>Applicant ID</th>
+      <th>Application ID</th>
       <th>Amount</th>
       <th>CIBIL</th>
       <th>Status</th>
@@ -34,8 +34,8 @@
 
       <!-- Main Row -->
       <tr>
-        <td>{{ app.id }}</td>
         <td>{{ app.applicantId }}</td>
+        <td>{{ app.applicationId }}</td>
         <td>{{ app.loanAmount |currency:'INR':'symbol' }}</td>
         <td>{{ app.cibilScore }}</td>
         <td>{{ app.status }}</td>
@@ -54,7 +54,7 @@
           </button>
           <button
             *ngIf="app.status === 'PENDING'"
-            (click)="reject(app.id, 'Rejected for wrong details')">
+            (click)="reject(app.applicationId, 'Rejected for wrong details')">
             Reject
           </button>
         </td>
@@ -74,7 +74,6 @@
             <h4>Applicant Details</h4>
 
             <p><strong>Name:</strong> {{ app.applicantName }}</p>
-            <p><strong>Address:</strong> {{ app.applicantAddress }}</p>
             <p><strong>Age:</strong> {{ app.applicantAge }}</p>
             <p><strong>Mobile:</strong> {{ app.mobileNumber }}</p>
 
@@ -84,7 +83,7 @@
             <p><strong>Mortgage:</strong> {{ app.mortgageDetails }}</p>
             <p><strong>Loan Amount:</strong> {{ app.loanAmount | currency:'INR':'symbol'}}</p>
             <p><strong>CIBIL Score:</strong> {{ app.cibilScore }}</p>
-            <p><strong>EMI Mapper ID:</strong> {{ app.emiMapperId || 'N/A' }}</p>
+            <p><strong>EMI Scheme:</strong> {{ getEmiScheme(app) }}</p>
 
             <p><strong>Status:</strong> {{ app.status }}</p>
 
@@ -116,7 +115,7 @@
   <thead>
     <tr>
       <th>Applicant ID</th>
-      <th>Loan Id</th>
+      <th>Application ID</th>
       <th>Loan Amount</th>
       <th>EMI Scheme</th>
     </tr>
@@ -125,9 +124,9 @@
   <tbody>
     <tr *ngFor="let loan of activeLoans()">
       <td>{{ loan.applicantId }}</td>
-      <td>{{loan.id}}</td>
+      <td>{{loan.applicationId}}</td>
       <td>{{ loan.loanAmount | currency:'INR':'symbol'}}</td>
-      <td>{{ loan.emiMapperId }}</td>
+      <td>{{ getEmiScheme(loan) }}</td>
     </tr>
   </tbody>
 </table>

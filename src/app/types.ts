@@ -1,10 +1,16 @@
 export interface ApiUser{
-    username:string;
-    phone:string;
+    username: string;
+    password: string; 
+    phone?: string;
+    email?:string;
+    address?:string;
+    firstName?:string;
+    lastName?:string;
 }
+
 export interface LoanApplication {
-    id?:number;
     applicantId?: string;
+    applicationId?:string;
     applicantName: string;
     applicantAddress: string;
     applicantAge: number;
@@ -20,7 +26,7 @@ export interface LoanApplication {
 export interface EmiInstallment {
     installmentId: number;
     applicantId: string;
-    applicationId:number;
+    applicationId:string;
     installmentSerial: number;
     emi:number;
     dueDate: string;
@@ -28,7 +34,7 @@ export interface EmiInstallment {
 }
 export interface LoanApproved {
     applicantId: string;
-    id:number,
+    applicationId:string;
     mortgageDetails: string;
     loanAmount: number;
     emiMapperId: number | null;
@@ -36,7 +42,6 @@ export interface LoanApproved {
 }
 export interface applicant{
     applicantId: string;
-    applicationId:number;
     applicantName: string;
     applicantAddress: string;
     applicantAge: number;
@@ -55,7 +60,7 @@ export interface PaymentData {
 }
 
 export interface EmiPaymentRequest {
-  applicantId: string;
+  applicationId: string;
   installmentSerial: number;
   paymentData: PaymentData;
 }

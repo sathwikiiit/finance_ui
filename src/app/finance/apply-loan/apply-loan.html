@@ -284,8 +284,32 @@
           </div>
         </div>
       </section>
+      <!-- ================== EMI Schemes ================== -->
+      <section class="form-section">
+        <h3>EMI Schemes</h3>
 
-      <button type="submit" [disabled]="loanForm.invalid">Submit Application</button>
+        <!-- EMI Select Dropdown -->
+        <div class="form-group">
+          <label>EMI Scheme</label>
+          <select formControlName="emiMapperId">
+            <option value="" disabled selected>Select EMI</option>
+            <option *ngFor="let key of emiKeys" [value]="key">
+              EMI Scheme {{ key }}
+            </option>
+          </select>
+          <div class="validation-error" *ngIf="loanForm.get('emiMapperId')?.touched && loanForm.get('emiMapperId')?.invalid">
+            Please select an EMI scheme
+          </div>
+        </div>
+
+        <!-- Display Selected EMI Details -->
+        <div class="emi-details" *ngIf="selectedEmi">
+          <p><strong>Interest Rate:</strong> {{ selectedEmi.interestRate }}%</p>
+          <p><strong>Installments:</strong> {{ selectedEmi.installments }}</p>
+          <p><strong>Type:</strong> {{ selectedEmi.type }}</p>
+        </div>
+      </section>
+      <button type="submit" >Submit Application</button>
 
     </form>
   </div>

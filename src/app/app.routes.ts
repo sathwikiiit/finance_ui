@@ -9,11 +9,14 @@ import { AdminPendingEmi } from './admin/pending-emi/pending-emi';
 import { PendingEmi } from './finance/pending-emi/pending-emi';
 import { authGuard } from './auth-guard';
 import { adminGuard } from './admin-guard';
+import { Login } from './login/login';
+import { Register } from './register/register';
 
 
 export const routes: Routes = [
     {path:'',redirectTo:'login',pathMatch:'full'},
-    {path:'login',component:AuthorizationComponent},
+    {path:'login',component:Login},
+    {path:'register',component:Register},
     {path:'user',children:[
         {path:'',component:DashboardComponent,canActivate:[authGuard]},
         {path:'apply',component:ApplyLoan,canActivate:[authGuard]},

@@ -108,7 +108,7 @@ export class PaymentComponent implements OnInit {
     }
 
     const request: EmiPaymentRequest = {
-      applicantId: this.emi.applicantId.toString(), // or your actual applicantId
+      applicationId: this.emi.applicationId.toString(), // or your actual applicantId
       installmentSerial: this.emi.installmentSerial,
       paymentData
     };

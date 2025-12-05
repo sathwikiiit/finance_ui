@@ -33,7 +33,7 @@
 
   <tbody>
     <tr *ngFor="let app of loanApplications()">
-      <td>{{ app.id}}</td>
+      <td>{{ app.applicationId}}</td>
       <td>{{ app.applicantId }}</td>
       <td>{{ app.loanAmount | currency:'INR':'symbol' }}</td>
       <td>{{ app.applicantBusiness }}</td>
@@ -42,7 +42,7 @@
       <td>{{ app.remarks }}</td>
 
       <td>
-        <button *ngIf="app.status === 'PENDING' || app.status === 'REJECTED'" (click)="view(app.id)">
+        <button *ngIf="app.status!='SUCCESS'"  (click)="view(app.applicationId)">
           View
         </button>
       </td>
@@ -65,7 +65,7 @@
   <thead>
     <tr>
       <th>Applicant ID</th>
-      <th>Loan Id</th>
+      <th>Application ID</th>
       <th>Loan Amount</th>
       <th>EMI Scheme</th>
       <th>Actions</th>
@@ -75,11 +75,11 @@
   <tbody>
     <tr *ngFor="let loan of activeLoans()">
       <td>{{ loan.applicantId }}</td>
-      <td>{{loan.id}}</td>
+      <td>{{loan.applicationId}}</td>
       <td>{{ loan.loanAmount | currency:'INR':'symbol'}}</td>
-      <td>{{ loan.emiMapperId }}</td>
+      <td>{{ getEmiScheme(loan) }}</td>
       <td>
-        <button (click)="viewEmi(loan.id)">
+        <button (click)="viewEmi(loan.applicationId)">
           Emis
         </button>
       </td>

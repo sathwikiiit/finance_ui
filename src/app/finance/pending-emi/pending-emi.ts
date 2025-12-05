@@ -15,11 +15,11 @@ export class PendingEmi{
   route=inject(ActivatedRoute);
   router=inject(Router)
   userService=inject(UserService)
-  loanId:number;
+  loanId:string|null;
   Emis:any
   constructor() {
-    this.loanId=Number(this.route.snapshot.paramMap.get('id')) 
-    if(this.loanId){
+    this.loanId=this.route.snapshot.paramMap.get('id') 
+    if(this.loanId!=null){
       this.Emis=toSignal(this.userService.getAllEmis(this.loanId));
     } 
   }

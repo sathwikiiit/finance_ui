@@ -1,21 +1,94 @@
 <div *ngIf="loanApplication()">
-    <h2>Loan Details</h2>
-  
-    <div class="loan-detail">
-      <p><strong>Applicant Name:</strong> {{ loanApplication()?.applicantName }}</p>
-      <p><strong>Age:</strong> {{ loanApplication()?.applicantAge }}</p>
-      <p><strong>Mobile Number:</strong> {{ loanApplication()?.mobileNumber }}</p>
-      <p><strong>CIBIL Score:</strong> {{ loanApplication()?.cibilScore }}</p>
-      <p><strong>Business Details:</strong> {{ loanApplication()?.applicantBusiness }}</p>
-      <p><strong>Mortgage Details:</strong> {{ loanApplication()?.mortgageDetails }}</p>
-      <p><strong>Loan Amount:</strong> {{ loanApplication()?.loanAmount | currency:'INR':'symbol'}}</p>
-      <p><strong>EMI Mapper ID:</strong> {{ loanApplication()?.emiMapperId || 'N/A' }}</p>
-      <p><strong>Status:</strong> {{ loanApplication()?.status || 'Pending' }}</p>
-      <p *ngIf="loanApplication()?.remarks"><strong>Remarks:</strong> {{ loanApplication()?.remarks }}</p>
-    </div>
+  <h2>Loan Details</h2>
+
+  <div class="loan-detail">
+
+    <!-- NAME -->
+    <p>
+      <strong>Applicant Name:</strong>
+      <app-editable-field
+        [appId]="loanApplication()?.applicationId"
+        fieldName="NAME"
+        [value]="loanApplication()?.applicantName"
+        (updated)="loadApplication()">
+      </app-editable-field>
+    </p>
+
+    <!-- AGE -->
+    <p>
+      <strong>Age:</strong>
+      <app-editable-field
+        [appId]="loanApplication()?.applicationId"
+        fieldName="AGE"
+        [value]="loanApplication()?.applicantAge?.toString()"
+        (updated)="loadApplication()">
+      </app-editable-field>
+    </p>
+
+    <!-- MOBILE NUMBER -->
+    <p>
+      <strong>Mobile Number:</strong>
+      <app-editable-field
+        [appId]="loanApplication()?.applicationId"
+        fieldName="MOBILENUMBER"
+        [value]="loanApplication()?.mobileNumber"
+        (updated)="loadApplication()">
+      </app-editable-field>
+    </p>
+
+    <!-- CIBIL SCORE -->
+    <p>
+      <strong>CIBIL Score:</strong>
+      <app-editable-field
+        [appId]="loanApplication()?.applicationId"
+        fieldName="CIBIL_SCORE"
+        [value]="loanApplication()?.cibilScore?.toString()"
+        (updated)="loadApplication()">
+      </app-editable-field>
+    </p>
+
+    <!-- BUSINESS -->
+    <p>
+      <strong>Business Details:</strong>
+      <app-editable-field
+        [appId]="loanApplication()?.applicationId"
+        fieldName="BUSINESS"
+        [value]="loanApplication()?.applicantBusiness"
+        (updated)="loadApplication()">
+      </app-editable-field>
+    </p>
+
+    <!-- MORTGAGE DETAILS -->
+    <p>
+      <strong>Mortgage Details:</strong>
+      {{ loanApplication()?.mortgageDetails}}
+    </p>
+
+    <!-- LOAN AMOUNT (Read-only) -->
+    <p>
+      <strong>Loan Amount:</strong>
+      {{ loanApplication()?.loanAmount | currency:'INR':'symbol' }}
+    </p>
+
+    <!-- EMI SCHEME (Read-only) -->
+    <p>
+      <strong>EMI Mapper ID:</strong>
+      {{ EmiScheme || 'N/A' }}
+    </p>
+
+    <!-- STATUS (Read-only or editable if needed) -->
+    <p>
+      <strong>Status:</strong>
+      {{ loanApplication()?.status || 'Pending' }}
+    </p>
+
+    <p *ngIf="loanApplication()?.remarks">
+      <strong>Remarks:</strong> {{ loanApplication()?.remarks }}
+    </p>
+
   </div>
-  
-  <div *ngIf="!loanApplication()">
-    <p>Loading loan details...</p>
-  </div>
-  
+</div>
+
+<div *ngIf="!loanApplication()">
+  <p>Loading loan details...</p>
+</div>

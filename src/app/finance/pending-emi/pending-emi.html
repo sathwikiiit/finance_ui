@@ -4,7 +4,7 @@
     <table *ngIf="Emis()?.length > 0" class="emi-table">
       <thead>
         <tr>
-          <th>#</th>
+          <th>Application Id</th>
           <th>Serial</th>
           <th>Amount</th>
           <th>Due Date</th>
@@ -14,7 +14,7 @@
       </thead>
       <tbody>
         <tr *ngFor="let emi of Emis(); let i = index">
-          <td>{{ i + 1 }}</td>
+          <td>{{ emi.applicationId }}</td>
           <td>{{ emi.installmentSerial }}</td>
           <td>{{ emi.emi | currency:'INR':'symbol' }}</td>
           <td>{{ emi.dueDate | date:'mediumDate' }}</td>

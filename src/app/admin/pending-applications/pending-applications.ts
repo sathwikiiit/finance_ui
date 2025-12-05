@@ -4,6 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AdminService } from '../../services/admin-service';
 import { LoanApplication, LoanApproved } from '../../types';
 import { RouterLink } from '@angular/router';
+import { UserService } from '../../services/user-service';
 
 @Component({
   selector: 'app-pending-applications',
@@ -13,6 +14,7 @@ import { RouterLink } from '@angular/router';
 })
 export class PendingApplications {
   private adminService = inject(AdminService);
+  private userService=inject(UserService);
 
   expandedIndex: number | null = null;
   selectedDates: Record<number, string> = {};
@@ -60,9 +62,9 @@ export class PendingApplications {
   }
 
   approve(app: LoanApplication, startDate: string) {
-    if (!app.id || !app.applicantId || !startDate) return;
+    if (!app.applicationId || !startDate) return;
 
-    this.adminService.approve(app.id, app.applicantId, startDate).subscribe({
+    this.adminService.approve(app.applicationId, startDate).subscribe({
       next: () => {
         alert(`Loan Approved: ${startDate}`);
         this.refresh();
@@ -71,7 +73,7 @@ export class PendingApplications {
     });
   }
 
-  reject(id: number|undefined, remarks: string) {
+  reject(id: string|undefined, remarks: string) {
     if (!id || !remarks) return;
 
     this.adminService.reject(id, remarks).subscribe({
@@ -81,5 +83,8 @@ export class PendingApplications {
       },
       error: e => console.error(e)
     });
+  }
+  getEmiScheme(app:LoanApplication|LoanApproved){
+    if (app.emiMapperId){return this.userService.getEmiScheme(app.emiMapperId.toString())} else {return ""}
   }
 }

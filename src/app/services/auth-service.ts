@@ -18,7 +18,7 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  login(payload: { username: string; password: string; phone: string }): Observable<string> {
+  login(payload: { username: string; password: string}): Observable<string> {
     return this.http.post(`${this.apiUrl}auth/login`, payload, { responseType: 'text' }).pipe(
       tap(token => {
         this.currentToken.set(token);               // update signal
@@ -27,7 +27,7 @@ export class AuthService {
     );
   }
 
-  register(payload: { username: string; password: string; phone: string }): Observable<string> {
+  register(payload: ApiUser): Observable<string> {
     return this.http.post(`${this.apiUrl}auth/register`, payload, { responseType: 'text' });
   }
 
