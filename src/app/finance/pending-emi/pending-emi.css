@@ -7,6 +7,15 @@
     overflow: hidden;
     margin-bottom: 2rem;
   }
+  .settlement-row td {
+    background: #f8f9fc;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 1rem;
+  }
+    
+  
+  
   
   .emi-table th, .emi-table td {
     padding: 0.9rem;

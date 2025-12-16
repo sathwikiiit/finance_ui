@@ -3,7 +3,6 @@
 
   <div class="loan-detail">
 
-    <!-- NAME -->
     <p>
       <strong>Applicant Name:</strong>
       <app-editable-field
@@ -14,7 +13,6 @@
       </app-editable-field>
     </p>
 
-    <!-- AGE -->
     <p>
       <strong>Age:</strong>
       <app-editable-field
@@ -25,7 +23,6 @@
       </app-editable-field>
     </p>
 
-    <!-- MOBILE NUMBER -->
     <p>
       <strong>Mobile Number:</strong>
       <app-editable-field
@@ -36,7 +33,6 @@
       </app-editable-field>
     </p>
 
-    <!-- CIBIL SCORE -->
     <p>
       <strong>CIBIL Score:</strong>
       <app-editable-field
@@ -46,8 +42,6 @@
         (updated)="loadApplication()">
       </app-editable-field>
     </p>
-
-    <!-- BUSINESS -->
     <p>
       <strong>Business Details:</strong>
       <app-editable-field
@@ -58,25 +52,20 @@
       </app-editable-field>
     </p>
 
-    <!-- MORTGAGE DETAILS -->
     <p>
       <strong>Mortgage Details:</strong>
       {{ loanApplication()?.mortgageDetails}}
     </p>
 
-    <!-- LOAN AMOUNT (Read-only) -->
     <p>
       <strong>Loan Amount:</strong>
       {{ loanApplication()?.loanAmount | currency:'INR':'symbol' }}
     </p>
-
-    <!-- EMI SCHEME (Read-only) -->
     <p>
       <strong>EMI Mapper ID:</strong>
       {{ EmiScheme || 'N/A' }}
     </p>
 
-    <!-- STATUS (Read-only or editable if needed) -->
     <p>
       <strong>Status:</strong>
       {{ loanApplication()?.status || 'Pending' }}

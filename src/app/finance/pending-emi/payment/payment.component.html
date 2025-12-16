@@ -9,11 +9,7 @@
     <p><strong>Amount:</strong> {{ emi.emi | currency:'INR':'symbol' }}</p>
     <p><strong>Due Date:</strong> {{ emi.dueDate | date:'mediumDate' }}</p>
     <p><strong>Payment Status:</strong> 
-      <span [ngClass]="{
-        'status-pending': emi.paymentStatus==='PENDING',
-        'status-paid': emi.paymentStatus==='PAID',
-        'status-overdue': emi.paymentStatus==='UNPAID'
-      }">{{ emi.paymentStatus }}</span>
+      <span>{{ emi.paymentStatus }}</span>
     </p>
   </div>
 </div>

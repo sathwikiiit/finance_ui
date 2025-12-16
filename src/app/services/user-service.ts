@@ -51,5 +51,10 @@ export class UserService {
   getApplicant() {
     return this.http.get<applicant>(`${this.apiUrl}user/applicant`)
   }
-
+  getSettlementAmount(id:string){
+    return this.http.get<number>(`${this.apiUrl}emi/settle/${id}`)
+  }
+  settle(emiPayment:EmiPaymentRequest){
+    return this.http.post<PaymentStatus>(`${this.apiUrl}emi/settle`,emiPayment)
+  }
 }

@@ -12,7 +12,6 @@ import { AuthService } from '../services/auth-service';
 })
 export class Register {
 
-  isLogin = true;
   registerForm: FormGroup;
 
   errorMessage: string | null = null;
@@ -42,9 +41,9 @@ export class Register {
 
     this.authService.register(this.registerForm.value).subscribe({
       next: () => {
-        this.isLogin = true;
         this.errorMessage = null;
         this.registerForm.reset();
+        this.router.navigate(['/login'])
       },
       error: () => {
         this.errorMessage = 'Registration failed. Please try again.';

@@ -1,5 +1,6 @@
 <div class="emi-list-container">
-    <h2>Pending EMIs</h2>
+  <h2 class="emi-header">    EMIs of Loan Application </h2>
+  
     
     <table *ngIf="Emis()?.length > 0" class="emi-table">
       <thead>
@@ -25,6 +26,15 @@
             </button> 
           </td>
         </tr>
+        <tr class="settlement-row">
+          <td colspan="4">
+            <strong colspan="3">Total Settlement Amount:</strong> 
+          </td>
+          <td>
+            ₹{{ totalAmount() }}
+          </td>
+          <td><button class="settle-btn" (click)="settle()">Settle All</button></td>
+        </tr>        
       </tbody>
     </table>
   

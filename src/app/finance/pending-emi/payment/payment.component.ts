@@ -114,6 +114,22 @@ export class PaymentComponent implements OnInit {
     };
 
     this.loading = true;
+    if (request.installmentSerial===0){
+      this.userService.settle(request).subscribe({
+        next: (status) => {
+          alert('Payment Status: '+ status.paymentStatus);
+          this.router.navigate(['/user/emi/',this.emi.applicationId]);
+        },
+        error: (err) => {
+          console.error(err);
+          alert('Payment Failed');
+          this.error = 'Payment could not be processed';
+        },
+        complete: () => {
+          this.loading = false;
+        }
+        });
+    } else {
     this.userService.paytoEmi(request).subscribe({
       next: (status) => {
         alert('Payment Status: '+ status.paymentStatus);
@@ -127,6 +143,6 @@ export class PaymentComponent implements OnInit {
       complete: () => {
         this.loading = false;
       }
-    });
+    });}
   }
 }

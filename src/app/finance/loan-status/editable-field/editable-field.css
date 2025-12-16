@@ -5,10 +5,6 @@
     gap: 8px;
   }
   
-  /* Inline text display */
-  span {
-    font-size: 15px;
-  }
   
   /* Edit input box */
   input[type="text"] {

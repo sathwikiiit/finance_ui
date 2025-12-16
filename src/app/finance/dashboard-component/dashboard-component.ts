@@ -58,4 +58,10 @@ export class DashboardComponent {
   getEmiScheme(app:LoanApplication|LoanApproved){
     if (app.emiMapperId){return this.userService.getEmiScheme(app.emiMapperId.toString())} else {return ""}
   }
+  getSettlementAmount(id:string){
+    this.userService
+  }
+  settle(){
+
+  }
 }
